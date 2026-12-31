@@ -8,453 +8,421 @@
 <title>Тренировка</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>const FIREBASE={apiKey:'',authDomain:'',projectId:'',appId:''};</script>
+<script>
+// ВСТАВЬТЕ СЮДА КОНФИГУРАЦИЮ ИЗ FIREBASE CONSOLE
+const FIREBASE={apiKey:'',authDomain:'',projectId:'',appId:''};
+</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f0fa;color:#29233b;font:16px/1.5 system-ui,-apple-system,sans-serif}
-main{max-width:760px;margin:auto;padding:24px 18px 110px}
-h1,h2,p{margin:0 0 10px}
-h1{font-size:clamp(34px,7vw,52px);letter-spacing:-.05em}
-h2{font-size:23px}
+main{max-width:760px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 120px}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(30px,7vw,44px);letter-spacing:-.04em}
+h2{font-size:21px}h3{font-size:17px}
 small,.muted{color:#655e77}
-.card,.hero{background:white;border:1px solid #e6e0f0;border-radius:24px;padding:20px;margin:16px 0}
+.card,.hero{background:#fff;border:1px solid #e6e0f0;border-radius:24px;padding:18px;margin:14px 0}
 .hero{background:linear-gradient(125deg,#ddd2ff,#f9e6d9)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#ffffffaa;padding:12px 4px;text-align:center;border-radius:16px}
-.stat b{display:block;font-size:23px}
-.bar{height:9px;background:#ffffffa0;border-radius:10px;overflow:hidden;margin:12px 0}
-.bar i{display:block;height:100%;background:#7152d3}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:#f3f0facc;padding:10px 4px;text-align:center;border-radius:16px;font-size:13px}
+.stat b{display:block;font-size:22px}
+.bar{height:10px;background:#e9e3f7;border-radius:10px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:#6945cc}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:14px;padding:12px 16px;background:#6945cc;color:white;font-weight:650}
+button{cursor:pointer;border:0;border-radius:14px;padding:12px 16px;background:#6945cc;color:#fff;font-weight:650}
 button.secondary{background:#eae4fa;color:#463275}
-button:focus-visible,input:focus-visible{outline:3px solid #ef8b45;outline-offset:2px}
-.wide{width:100%;margin-top:12px}
-.tag{display:inline-block;background:#ede7ff;color:#5436a5;padding:4px 10px;border-radius:20px;font-size:13px;margin-bottom:8px}
-.quote{background:#e9e3f7}
-.quote p{font-size:19px;font-style:italic}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e4dff0;display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:2}
-nav button{background:transparent;color:#655e77;flex:1;max-width:160px;font-size:13px;padding:9px 2px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ef8b45;outline-offset:2px}
+.wide{width:100%;margin-top:10px}
+.tag{display:inline-block;background:#ede7ff;color:#5436a5;padding:3px 10px;border-radius:20px;font-size:13px;margin:0 4px 8px 0}
+.streak{background:linear-gradient(135deg,#ff9a3c,#ff6a3d);color:#fff;border:0}
+.streak small{color:#fff}
+.streak .num{font-size:56px;font-weight:800;line-height:1}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;text-align:center;font-size:12px}
+.dot{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#ffffff40;font-size:16px;margin-top:3px}
+.dot.on{background:#fff;color:#e65a2b;font-weight:800}
+.path{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.node{aspect-ratio:1;border-radius:50%;padding:0;background:#e9e6ef;color:#8a849b;font-size:14px}
+.node.done{background:#6945cc;color:#fff}
+.node.now{background:#ff8a3d;color:#fff;box-shadow:0 0 0 4px #ffd9bd}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;font-size:14px}
+.cal .h{aspect-ratio:auto;font-size:12px;color:#655e77}
+.cal .done{background:#6945cc;color:#fff;font-weight:700}
+.cal .ice{background:#cfeaff;color:#175a86}
+.cal .miss{color:#aaa3ba}
+.cal .today{box-shadow:inset 0 0 0 3px #ff8a3d}
+.timer{font-size:64px;font-variant-numeric:tabular-nums;font-weight:750;text-align:center;line-height:1.2}
+.item{padding:10px 0;border-bottom:1px solid #eee8f5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e4dff0;display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:2}
+nav button{background:transparent;color:#655e77;flex:1;max-width:150px;font-size:12px;padding:10px 1px}
 nav button.active{background:#ede7ff;color:#5938b7}
-.timer{font-size:56px;font-variant-numeric:tabular-nums;font-weight:700;text-align:center}
-.item{padding:12px 0;border-bottom:1px solid #eee8f5}
 label{display:grid;gap:4px;margin:8px 0}
-input,textarea,select{width:100%;padding:10px;border:1px solid #c9c0dc;border-radius:10px;background:white;color:#29233b}
+input,textarea,select{width:100%;padding:10px;border:1px solid #c9c0dc;border-radius:10px;background:#fff;color:#29233b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 details summary{cursor:pointer;font-weight:650}
-@media(min-width:850px){main{padding-top:40px}.card{padding:26px}}
-.motion-panel{display:grid;justify-items:center;gap:8px;background:#f3f0fa;border-radius:18px;padding:12px;margin:12px 0}
-.motion-panel svg{width:100%;max-width:320px;max-height:230px}
-.motion-panel small{text-align:center}
+.chart{display:flex;align-items:flex-end;gap:4px;height:130px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;color:#655e77;height:100%}
+.chart i{display:block;width:100%;background:#7152d3;border-radius:5px 5px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid #eee8f5;text-align:left}
+.warn{background:#fff4e8;border-color:#ffd6ad}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <nav id="nav"></nav>
-
 <script>
-// ПРОГРАММА
-const EXERCISES=[
-{name:'Кошка — корова',sec:60},
-{name:'Полушпагат — левая',sec:45},
-{name:'Полушпагат — правая',sec:45},
-{name:'Выпад — левая',sec:45},
-{name:'Выпад — правая',sec:45},
-{name:'Лягушка',sec:45}
-];
-
-const WISDOM=[
-['Йога — это успокоение колебаний ума.','Патанджали, Йога-сутры 1.2, перевод по смыслу'],
-['Практика становится прочной, когда длится долго, непрерывно и с усердием.','Патанджали, Йога-сутры 1.14, перевод по смыслу'],
-['Пусть усилие будет устойчивым, а ум — спокойным.','По мотивам Бхагавад-гиты 2.48']
-];
-
+'use strict';
+const P={"ex":{"march":{"name":"Марш на месте с кругами руками","kind":"warm","unit":"s","per":0,"link":"готовит суставы к нагрузке","en":"Marching","goal":"разогреть тело","muscles":"всё тело","equip":"коврик","start":"стоя","steps":"шагать на месте;делать круги плечами;постепенно ускоряться","breath":"свободное","mistakes":"топать, задерживать дыхание","caution":"одышка, головокружение — замедлиться","easy":"медленный шаг","hard":"колени выше","alt":"ходьба по комнате"},"cat":{"name":"Кошка — корова","kind":"warm","unit":"s","per":0,"link":"готовит суставы к нагрузке","en":"Cat–Cow","goal":"подвижность позвоночника","muscles":"разгибатели спины, пресс","equip":"коврик","start":"на четвереньках, ладони под плечами","steps":"прогнуться, раскрывая грудь;округлить спину, толкая пол;двигаться волной от таза","breath":"вдох — прогиб, выдох — округление","mistakes":"заламывать шею","caution":"боль в запястьях, шее, пояснице","easy":"сидя на стуле","hard":"медленно, позвонок за позвонком","alt":"наклоны таза лёжа"},"birddog":{"name":"Птица-собака","kind":"core","unit":"r","per":1,"link":"сила кора","en":"Bird Dog","goal":"стабильность корпуса","muscles":"кор, ягодицы, спина","equip":"коврик","start":"на четвереньках","steps":"вытянуть противоположные руку и ногу;удержать таз ровно;вернуться и сменить сторону","breath":"выдох на вытяжении","mistakes":"разворот таза, прогиб","caution":"боль в пояснице","easy":"только нога","hard":"пауза 5 секунд","alt":"мёртвый жук"},"wgs":{"name":"Большая растяжка в выпаде","kind":"warm","unit":"r","per":1,"link":"готовит суставы к нагрузке","en":"World's Greatest Stretch","goal":"разминка бёдер и грудного отдела","muscles":"сгибатели бедра, спина","equip":"коврик","start":"выпад, ладони на полу","steps":"опереться на руку у передней стопы;вторую руку вверх с поворотом груди;вернуть и повторить","breath":"выдох на повороте","mistakes":"крутить поясницу","caution":"колено, плечо","easy":"колено на полу","hard":"колено на весу","alt":"низкий выпад"},"cars":{"name":"Круги тазобедренным суставом","kind":"mob","unit":"r","per":1,"link":"подвижность суставов","en":"Hip CARs","goal":"контроль тазобедренного сустава","muscles":"ягодицы, сгибатели бедра","equip":"коврик","start":"на четвереньках","steps":"поднять согнутую ногу в сторону;описать медленный круг коленом;повторить в обратную сторону","breath":"ровное","mistakes":"разворачивать таз","caution":"щелчок с болью","easy":"малый круг","hard":"стоя у стены","alt":"переходы 90/90"},"n9090":{"name":"Переходы 90/90","kind":"mob","unit":"r","per":1,"link":"подвижность суставов","en":"90/90 Switches","goal":"ротация бёдер","muscles":"ягодицы, ротаторы бедра","equip":"коврик","start":"сидя, колени согнуты под 90°","steps":"перевести оба колена в одну сторону;выпрямить корпус;перевести в другую","breath":"свободное","mistakes":"рывки","caution":"боль в колене","easy":"руки сзади","hard":"без рук","alt":"голубь лёжа"},"thread":{"name":"Продевание нити","kind":"mob","unit":"r","per":1,"link":"подвижность суставов","en":"Thread the Needle","goal":"поворот грудного отдела","muscles":"спина, плечи","equip":"коврик","start":"на четвереньках","steps":"провести руку под корпусом;затем раскрыть вверх;смотреть за рукой","breath":"выдох под корпус, вдох вверх","mistakes":"давить на шею","caution":"плечо, шея","easy":"малая амплитуда","hard":"пауза 3 секунды","alt":"скручивание лёжа"},"rock":{"name":"Лягушка с раскачиванием","kind":"mob","unit":"r","per":0,"link":"подвижность суставов","en":"Frog Rock-back","goal":"подготовить приводящие","muscles":"приводящие бедра","equip":"коврик, подушки","start":"колени в стороны, предплечья на полу","steps":"мягко увести таз назад;вернуться вперёд;не идти в боль","breath":"выдох назад","mistakes":"провал поясницы","caution":"колени, пах","easy":"колени уже","hard":"чуть шире","alt":"бабочка"},"bridge":{"name":"Ягодичный мостик","kind":"str","unit":"r","per":0,"link":"сила и стабильность","en":"Glute Bridge","goal":"сила разгибания бедра","muscles":"ягодицы, задняя поверхность","equip":"коврик, гантель","start":"на спине, стопы на ширине таза","steps":"прижать поясницу;поднять таз до линии колени–плечи;пауза 2 с и медленно вниз","breath":"выдох вверх","mistakes":"толкаться поясницей, колени внутрь","caution":"боль в пояснице, судорога","easy":"без веса","hard":"плечи на диване","alt":"боковые шаги с резинкой"},"sbridge":{"name":"Мостик на одной ноге","kind":"str","unit":"r","per":1,"link":"сила и стабильность","en":"Single-leg Bridge","goal":"сила каждой стороны","muscles":"ягодицы, кор","equip":"коврик","start":"мостик, одна нога на весу","steps":"поднять таз опорной ногой;держать таз ровно;медленно вниз","breath":"выдох вверх","mistakes":"перекос таза","caution":"поясница, судорога","easy":"на двух ногах","hard":"пауза 3 секунды","alt":"обычный мостик"},"rdl":{"name":"Румынская тяга с гантелями","kind":"str","unit":"r","per":0,"link":"сила и стабильность","en":"Romanian Deadlift","goal":"сила в длине","muscles":"задняя поверхность, ягодицы, спина","equip":"2 гантели","start":"стоя, колени мягкие","steps":"увести таз назад;гантели вдоль ног, спина прямая;вниз 3 с до натяжения и встать ягодицами","breath":"вдох вниз, выдох вверх","mistakes":"круглая спина, приседание","caution":"поясница; вес добавлять по 1–2 кг","easy":"без веса у стены","hard":"на одной ноге","alt":"скольжение пяток"},"goblet":{"name":"Гоблет-присед","kind":"str","unit":"r","per":0,"link":"сила и стабильность","en":"Goblet Squat","goal":"сила ног","muscles":"квадрицепс, ягодицы, приводящие","equip":"гантель","start":"стоя, гантель у груди","steps":"вниз 3 секунды;колени по направлению носков;встать без рывка","breath":"вдох вниз, выдох вверх","mistakes":"колени внутрь, отрыв пяток","caution":"колени, поясница","easy":"до стула","hard":"пауза внизу","alt":"мостик"},"split":{"name":"Сплит-присед","kind":"str","unit":"r","per":1,"link":"сила и стабильность","en":"Split Squat","goal":"сила ног и стабильность таза","muscles":"квадрицепс, ягодицы","equip":"гантели","start":"длинный шаг","steps":"опустить заднее колено вниз;корпус ровный;встать силой передней ноги","breath":"вдох вниз, выдох вверх","mistakes":"узкая постановка, колено внутрь","caution":"колено, пах","easy":"с опорой, без веса","hard":"задняя стопа на стуле","alt":"гоблет-присед"},"slide":{"name":"Эксцентрическое скольжение пяток","kind":"str","unit":"r","per":0,"link":"сила и стабильность","en":"Heel Slider Eccentric","goal":"сила задней поверхности","muscles":"бицепс бедра, ягодицы","equip":"коврик, полотенца","start":"мостик, пятки на полотенцах","steps":"медленно выпрямлять ноги;таз держать над полом;опустить таз и подтянуть пятки","breath":"выдох на скольжении","mistakes":"таз падает","caution":"судорога — остановиться","easy":"вниз двумя, обратно с опущенным тазом","hard":"одной ногой","alt":"румынская тяга"},"row":{"name":"Тяга гантели в наклоне","kind":"str","unit":"r","per":1,"link":"сила и стабильность","en":"One-arm Row","goal":"сила спины","muscles":"широчайшие, ромбовидные","equip":"гантель, стул","start":"рука и колено на опоре","steps":"тянуть локоть к тазу;пауза;медленно вниз","breath":"выдох вверх","mistakes":"скручивать корпус","caution":"плечо, поясница","easy":"лёгкий вес","hard":"пауза 2 секунды","alt":"разведение резинки"},"press":{"name":"Жим гантелей стоя","kind":"str","unit":"r","per":0,"link":"сила и стабильность","en":"Overhead Press","goal":"сила плеч","muscles":"дельты, трицепс, кор","equip":"гантели","start":"стоя, гантели у плеч","steps":"напрячь живот;выжать вверх;медленно вернуть","breath":"выдох вверх","mistakes":"прогиб в пояснице","caution":"плечо","easy":"сидя, лёгкий вес","hard":"одной рукой","alt":"отжимания"},"push":{"name":"Отжимания","kind":"str","unit":"r","per":0,"link":"сила и стабильность","en":"Push-up","goal":"сила верха","muscles":"грудь, трицепс, кор","equip":"коврик","start":"упор лёжа","steps":"тело прямой линией;опуститься, локти под 45°;выжать","breath":"выдох вверх","mistakes":"провис поясницы","caution":"запястья, плечи","easy":"от стола","hard":"пауза внизу","alt":"жим гантелей"},"pull":{"name":"Разведение резинки","kind":"str","unit":"r","per":0,"link":"сила и стабильность","en":"Band Pull-Apart","goal":"осанка","muscles":"средняя трапеция, задние дельты","equip":"резинка","start":"стоя, руки вперёд","steps":"развести руки;свести лопатки;медленно вернуть","breath":"выдох на разведении","mistakes":"поднимать плечи","caution":"боль в плече; проверить резинку","easy":"лёгкая резинка","hard":"пауза 2 секунды","alt":"тяга гантели"},"bandwalk":{"name":"Боковые шаги с резинкой","kind":"str","unit":"r","per":1,"link":"сила и стабильность","en":"Lateral Band Walk","goal":"стабильность таза","muscles":"средняя ягодичная","equip":"резинка","start":"полуприсед, резинка над коленями","steps":"шаг в сторону;подтянуть вторую ногу, не ослабляя резинку;так же назад","breath":"свободное","mistakes":"качать корпус, колени внутрь","caution":"колено","easy":"лёгкая резинка","hard":"резинка у щиколоток","alt":"мостик с резинкой"},"hang":{"name":"Вис на турнике","kind":"hang","unit":"s","per":0,"link":"сила верха тела","en":"Dead Hang","goal":"хват и плечи","muscles":"предплечья, широчайшие","equip":"турник, подставка","start":"хват чуть шире плеч","steps":"взяться, стоя на подставке;перенести вес, плечи активны;мягко встать на подставку","breath":"ровное","mistakes":"раскачка, спрыгивание","caution":"плечи, локти; проверить крепление","easy":"ноги на подставке","hard":"дольше на 5 секунд","alt":"тяга гантели"},"scap":{"name":"Лопаточные подтягивания","kind":"str","unit":"r","per":0,"link":"сила и стабильность","en":"Scapular Pull-up","goal":"контроль лопаток","muscles":"широчайшие, нижняя трапеция","equip":"турник","start":"вис","steps":"руки прямые;потянуть лопатки вниз;медленно отпустить","breath":"выдох на усилии","mistakes":"сгибать локти","caution":"плечи","easy":"ноги на подставке","hard":"пауза 2 секунды","alt":"тяга гантели"},"knee":{"name":"Подъём коленей в висе","kind":"str","unit":"r","per":0,"link":"сила и стабильность","en":"Hanging Knee Raise","goal":"сила корпуса","muscles":"пресс, сгибатели бедра","equip":"турник","start":"вис","steps":"подкрутить таз;поднять колени;медленно опустить","breath":"выдох вверх","mistakes":"раскачка","caution":"плечи, поясница","easy":"по одному колену","hard":"прямые ноги","alt":"мёртвый жук"},"deadbug":{"name":"Мёртвый жук","kind":"core","unit":"r","per":1,"link":"сила кора","en":"Dead Bug","goal":"контроль поясницы","muscles":"глубокие мышцы кора","equip":"коврик","start":"на спине, руки вверх, колени над тазом","steps":"прижать поясницу;опустить противоположные руку и ногу;вернуть","breath":"выдох при опускании","mistakes":"отрыв поясницы","caution":"боль в пояснице","easy":"только ноги","hard":"с гантелью","alt":"птица-собака"},"splank":{"name":"Боковая планка","kind":"plank","unit":"s","per":1,"link":"стабильность и баланс","en":"Side Plank","goal":"боковая стабильность","muscles":"косые, средняя ягодичная","equip":"коврик","start":"на боку, локоть под плечом","steps":"поднять таз;тело прямое;держать","breath":"ровное","mistakes":"провал в плече","caution":"плечо","easy":"с колена","hard":"верхняя нога вверх","alt":"планка"},"plank":{"name":"Планка","kind":"plank","unit":"s","per":0,"link":"стабильность и баланс","en":"Plank","goal":"стабильность корпуса","muscles":"пресс, ягодицы","equip":"коврик","start":"на предплечьях","steps":"локти под плечами;напрячь ягодицы и живот;держать прямую линию","breath":"ровное","mistakes":"провис или задранный таз","caution":"поясница, плечи","easy":"с коленей","hard":"касания плеч","alt":"мёртвый жук"},"dog":{"name":"Собака мордой вниз","kind":"yoga","unit":"s","per":0,"link":"гибкость и контроль тела","en":"Downward Dog","goal":"длина задней поверхности","muscles":"задняя поверхность, икры, плечи","equip":"коврик","start":"на четвереньках","steps":"поднять таз вверх и назад;согнуть колени, вытянуть спину;постепенно опускать пятки","breath":"на выдохе тянуть таз вверх","mistakes":"круглая спина ради прямых ног","caution":"плечи, запястья, давление, глаукома","easy":"руки на стуле","hard":"поочерёдно поднимать ногу","alt":"наклон к стене"},"low":{"name":"Низкий выпад","kind":"yoga","unit":"s","per":1,"link":"гибкость и контроль тела","en":"Low Lunge","goal":"раскрыть переднюю поверхность бедра","muscles":"сгибатели бедра, квадрицепс","equip":"коврик, подушка","start":"стопа впереди, заднее колено на полу","steps":"колено над стопой;подтянуть низ живота;мягко таз вперёд, корпус вверх","breath":"выдох — чуть глубже","mistakes":"прогиб в пояснице","caution":"колено, пах","easy":"руки на опоре","hard":"руки вверх","alt":"растяжка сгибателей"},"war1":{"name":"Воин I","kind":"yoga","unit":"s","per":1,"link":"гибкость и контроль тела","en":"Warrior I","goal":"сила ног и раскрытие бедра","muscles":"квадрицепс, ягодицы","equip":"коврик","start":"длинный шаг, задняя пятка на полу","steps":"согнуть переднее колено;таз вперёд;руки вверх","breath":"ровное","mistakes":"колено внутрь","caution":"колено, плечи","easy":"стойка короче","hard":"ниже присед","alt":"низкий выпад"},"war2":{"name":"Воин II","kind":"yoga","unit":"s","per":1,"link":"гибкость и контроль тела","en":"Warrior II","goal":"сила и выносливость ног","muscles":"квадрицепс, приводящие","equip":"коврик","start":"широкая стойка","steps":"развернуть переднюю стопу;согнуть колено;руки в стороны","breath":"ровное","mistakes":"колено внутрь","caution":"колено","easy":"выше стойка","hard":"ниже стойка","alt":"гоблет-присед"},"tri":{"name":"Треугольник","kind":"yoga","unit":"s","per":1,"link":"гибкость и контроль тела","en":"Triangle","goal":"боковая линия и бёдра","muscles":"косые, приводящие, задняя поверхность","equip":"коврик, блок","start":"широкая стойка, ноги прямые","steps":"сместить таз назад;наклониться к передней ноге;раскрыть грудь","breath":"выдох в наклоне","mistakes":"скруглять бок","caution":"колено не запирать","easy":"рука на блоке","hard":"рука к полу","alt":"воин II"},"child":{"name":"Поза ребёнка","kind":"cool","unit":"s","per":0,"link":"восстановление","en":"Child's Pose","goal":"отдых","muscles":"спина, плечи","equip":"коврик","start":"на коленях","steps":"таз к пяткам;руки вперёд;расслабить шею","breath":"медленное","mistakes":"тянуться силой","caution":"колени","easy":"подушка под тазом","hard":"руки в сторону","alt":"лёжа на спине"},"hipflex":{"name":"Растяжка сгибателей бедра","kind":"stretch","unit":"s","per":1,"link":"гибкость для продольного шпагата","en":"Half-Kneeling Hip Flexor Stretch","goal":"ровный таз в шпагате","muscles":"подвздошно-поясничная, прямая мышца бедра","equip":"коврик, стена","start":"на одном колене, колени под 90°","steps":"подкрутить таз;напрячь ягодицу задней ноги;чуть сместиться вперёд","breath":"медленный выдох","mistakes":"прогиб, уезжать далеко вперёд","caution":"зажим в паху — меньше глубина","easy":"держаться за стену","hard":"задняя стопа на стуле","alt":"низкий выпад"},"half":{"name":"Полушпагат","kind":"stretch","unit":"s","per":1,"link":"гибкость для продольного шпагата","en":"Half Split","goal":"передняя нога в шпагате","muscles":"бицепс бедра, икры","equip":"коврик, блоки","start":"из низкого выпада","steps":"таз над задним коленом;выпрямить переднюю ногу до натяжения;наклон с прямой спиной","breath":"на выдохе чуть ниже","mistakes":"круглая спина, разворот таза","caution":"боль под ягодицей — стоп","easy":"колено согнуто, опора выше","hard":"носок на себя","alt":"растяжка с резинкой"},"ham":{"name":"Растяжка задней поверхности с резинкой","kind":"stretch","unit":"s","per":1,"link":"гибкость для продольного шпагата","en":"Supine Strap Hamstring Stretch","goal":"гибкость задней поверхности","muscles":"бицепс бедра","equip":"резинка или ремень","start":"на спине, петля на стопе","steps":"поднять ногу;таз на полу;5 с давить пяткой на треть силы и расслабить","breath":"не задерживать","mistakes":"отрывать таз","caution":"прострел, покалывание — согнуть колено, при повторе прекратить","easy":"вторая нога согнута","hard":"вторая нога прямая","alt":"нога на косяке"},"pigeon":{"name":"Поза голубя","kind":"stretch","unit":"s","per":1,"link":"гибкость для продольного шпагата","en":"Pigeon","goal":"подвижность тазобедренных","muscles":"ягодичные, грушевидная","equip":"коврик, подушка","start":"на четвереньках","steps":"колено вперёд к запястью;заднюю ногу вытянуть;подушка под таз, корпус вниз","breath":"длинный выдох","mistakes":"заваливаться на бок","caution":"боль в колене — «четвёрка» на спине","easy":"«четвёрка» лёжа","hard":"голень ближе к поперечной","alt":"переходы 90/90"},"frog":{"name":"Поза лягушки","kind":"stretch","unit":"s","per":0,"link":"гибкость для продольного шпагата","en":"Frog","goal":"свобода таза","muscles":"приводящие","equip":"коврик, подушки","start":"на предплечьях, колени в стороны","steps":"развести колени до умеренного натяжения;таз на уровне коленей;выходить, сводя колени вперёд","breath":"животом","mistakes":"провал поясницы","caution":"колени, пах","easy":"колени уже","hard":"чуть шире","alt":"бабочка"},"fly":{"name":"Поза бабочки","kind":"stretch","unit":"s","per":0,"link":"гибкость для продольного шпагата","en":"Butterfly","goal":"раскрыть внутреннюю поверхность","muscles":"приводящие","equip":"коврик, подушка","start":"сидя, стопы вместе","steps":"вытянуть спину;наклониться от таза;расслабить колени","breath":"выдох в наклоне","mistakes":"давить на колени","caution":"пах, колени","easy":"сидя на подушке","hard":"стопы ближе","alt":"лягушка"},"twist":{"name":"Скручивание лёжа","kind":"cool","unit":"s","per":1,"link":"восстановление","en":"Supine Twist","goal":"расслабить спину","muscles":"косые, ягодицы","equip":"коврик","start":"на спине","steps":"колени в сторону;плечи на полу;смотреть в другую","breath":"медленное","mistakes":"тянуть силой","caution":"боль в пояснице","easy":"подушка между коленями","hard":"верхняя нога прямая","alt":"поза ребёнка"},"legs":{"name":"Ноги на стену","kind":"cool","unit":"s","per":0,"link":"восстановление","en":"Legs up the Wall","goal":"восстановление","muscles":"расслабление ног","equip":"стена","start":"таз у стены","steps":"поднять ноги на стену;расслабиться;выходить через бок","breath":"выдох длиннее вдоха","mistakes":"торопиться вставать","caution":"глаукома, давление","easy":"ноги на диван","hard":"ноги шире","alt":"дыхание лёжа"},"aslr":{"name":"Активный подъём прямой ноги","kind":"active","unit":"r","per":1,"link":"контроль амплитуды","en":"Active Straight Leg Raise","goal":"активная гибкость","muscles":"сгибатели бедра, квадрицепс, кор","equip":"коврик, резинка по желанию","start":"на спине, ноги прямые","steps":"прижать нижнюю ногу;поднять другую без разворота таза;2 с держать, 3 с опускать","breath":"выдох на подъёме","mistakes":"рывок, сгибать колени","caution":"прострел, зажим спереди","easy":"вторая нога согнута","hard":"лёгкая резинка","alt":"мёртвый жук"},"splits":{"name":"Продольный шпагат с опорой","kind":"stretch","unit":"s","per":1,"link":"гибкость для продольного шпагата","en":"Supported Front Split","goal":"продольный шпагат","muscles":"задняя поверхность передней, сгибатели задней","equip":"два стула или блоки, подушка","start":"низкий выпад, руки на опорах","steps":"таз смотрит вперёд;медленно выдвигать переднюю пятку;остановиться на 3–5 из 10, подложить подушку","breath":"ровное","mistakes":"разворот таза, спуск до упора","caution":"только после разминки; боль под ягодицей или в паху — стоп","easy":"опора выше","hard":"ниже и мягко давить ногами в пол","alt":"полушпагат"},"lungeiso":{"name":"Изометрия в длинном выпаде","kind":"plank","unit":"s","per":1,"link":"стабильность и баланс","en":"Long Lunge Hold","goal":"сила в крайних положениях","muscles":"ягодицы, квадрицепс, приводящие","equip":"коврик","start":"длинный выпад","steps":"опуститься;давить стопами навстречу;держать ровный таз","breath":"ровное","mistakes":"колено внутрь","caution":"пах, колено","easy":"выше, с опорой","hard":"ниже","alt":"сплит-присед"},"bal":{"name":"Баланс на одной ноге","kind":"plank","unit":"s","per":1,"link":"стабильность и баланс","en":"Single-leg Balance","goal":"баланс","muscles":"стопа, средняя ягодичная","equip":"нет","start":"стоя","steps":"перенести вес на одну ногу;поднять колено;смотреть в точку","breath":"спокойное","mistakes":"заваливать таз","caution":"риск падения — рядом стена","easy":"касаться стены","hard":"закрыть глаза","alt":"боковая планка"},"breath":{"name":"Дыхание лёжа","kind":"cool","unit":"s","per":0,"link":"восстановление","en":"Supine Breathing","goal":"успокоиться","muscles":"диафрагма","equip":"коврик","start":"на спине","steps":"вдох 4 секунды;выдох 6 секунд;расслабить лицо","breath":"вдох носом","mistakes":"задерживать дыхание","caution":"головокружение — дышать обычно","easy":"обычный ритм","hard":"выдох 8 секунд","alt":"ноги на стену"}},"blocks":["Разминка","Мобильность","Основной блок","Растяжка","Активная гибкость","Завершение"],"kinds":{"warm":"разминка","mob":"мобильность","str":"силовое","core":"кор","plank":"стабильность","hang":"турник","yoga":"йога","stretch":"растяжка","active":"активная гибкость","cool":"восстановление"},"types":{"A":["Задняя цепь","Сила и длина задней поверхности бедра, ягодицы","средняя"],"B":["Йога-поток","Асаны, позвоночник, баланс","средняя"],"C":["Техника шпагата","Положение таза и активная гибкость","средняя"],"D":["Мягкая мобильность","Восстановление и подвижность суставов","лёгкая"],"E":["Верх тела и кор","Сила спины, плеч и живота","средняя"],"F":["Ягодицы и шпагат","Сила ног и подготовка к продольному шпагату","выше средней"],"G":["Восстановительная йога","Расслабление, дыхание, мягкая амплитуда","очень лёгкая"]},"days":[{"type":"A","min":46,"test":true,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,5,30,0,1],["bridge",2,8,60,0,2],["rdl",2,8,60,0,2],["slide",2,8,60,0,2],["ham",2,30,20,0,3],["half",2,30,20,0,3],["fly",2,30,20,0,3],["aslr",2,5,45,0,4],["birddog",1,6,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["thread",1,5,30,0,1],["cars",1,5,30,0,1],["dog",3,30,15,0,2],["low",3,30,15,0,2],["war1",2,30,15,0,2],["war2",2,30,15,0,2],["pigeon",2,30,20,0,3],["hipflex",2,30,20,0,3],["ham",2,30,20,0,3],["bal",3,20,30,0,4],["plank",2,20,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["bridge",2,8,60,0,2],["split",2,8,60,0,2],["deadbug",1,6,30,0,2],["hipflex",2,30,20,1,3],["half",2,30,20,1,3],["ham",2,30,20,0,3],["pigeon",2,30,20,0,3],["aslr",2,5,45,0,4],["lungeiso",2,20,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":45,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["cars",1,5,15,0,1],["thread",1,5,15,0,1],["n9090",1,5,15,0,1],["rock",1,5,15,0,1],["dog",3,30,15,0,2],["low",2,30,15,0,2],["birddog",2,6,15,0,2],["hipflex",2,30,15,0,3],["fly",3,30,15,0,3],["ham",3,30,15,0,3],["deadbug",2,6,15,0,4],["bal",2,20,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["thread",2,5,30,0,1],["cars",1,5,30,0,1],["hang",2,15,60,0,2],["scap",2,8,60,0,2],["row",2,8,60,0,2],["press",2,8,60,0,2],["pull",2,8,60,0,2],["dog",2,30,15,0,3],["fly",2,30,20,0,3],["twist",1,60,30,0,3],["deadbug",1,6,30,0,4],["splank",2,20,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,5,30,0,1],["split",2,8,60,0,2],["goblet",2,8,60,0,2],["hipflex",2,30,20,1,3],["half",2,30,20,1,3],["ham",2,30,20,0,3],["frog",2,30,20,0,3],["aslr",2,5,45,0,4],["lungeiso",2,20,30,0,4],["legs",1,330,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":46,"test":false,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",2,5,15,0,1],["n9090",2,5,15,0,1],["dog",3,45,15,0,2],["child",1,90,15,0,2],["low",2,45,15,0,2],["pigeon",2,45,15,0,3],["ham",2,45,15,0,3],["frog",3,45,15,0,3],["birddog",2,6,15,0,4],["bal",2,20,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,5,30,0,1],["rock",1,5,30,0,1],["thread",1,5,30,0,1],["sbridge",2,8,60,0,2],["rdl",2,8,60,0,2],["goblet",2,8,60,0,2],["ham",2,30,20,1,3],["half",2,30,20,1,3],["fly",2,30,20,0,3],["aslr",2,5,45,0,4],["birddog",1,6,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["thread",1,5,30,0,1],["cars",1,5,30,0,1],["dog",3,30,15,0,2],["low",3,30,15,0,2],["war1",2,30,15,0,2],["tri",2,30,15,0,2],["fly",3,30,20,0,3],["hipflex",2,30,20,0,3],["ham",2,30,20,0,3],["bal",2,20,30,0,4],["splank",2,20,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",2,5,30,0,1],["n9090",1,5,30,0,1],["bridge",2,8,60,0,2],["lungeiso",2,20,30,0,2],["deadbug",1,6,30,0,2],["hipflex",2,30,20,1,3],["half",2,30,20,1,3],["ham",2,30,20,0,3],["frog",2,30,20,0,3],["aslr",2,5,45,0,4],["bal",2,20,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":45,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["cars",1,5,15,0,1],["thread",1,5,15,0,1],["n9090",1,5,15,0,1],["rock",1,5,15,0,1],["dog",3,30,15,0,2],["low",2,30,15,0,2],["birddog",2,6,15,0,2],["half",2,30,15,0,3],["frog",3,30,15,0,3],["ham",3,30,15,0,3],["deadbug",2,6,15,0,4],["bal",2,20,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["thread",2,5,30,0,1],["cars",1,5,30,0,1],["hang",2,15,60,0,2],["scap",2,8,60,0,2],["row",2,8,60,0,2],["push",2,8,60,0,2],["pull",2,8,60,0,2],["dog",2,30,15,0,3],["frog",2,30,20,0,3],["twist",1,60,30,0,3],["plank",3,20,30,0,4],["splank",2,20,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,5,30,0,1],["split",2,8,60,0,2],["bandwalk",2,8,60,0,2],["hipflex",2,30,20,1,3],["half",2,30,20,1,3],["ham",2,30,20,0,3],["frog",2,30,20,0,3],["aslr",2,5,45,0,4],["lungeiso",2,20,30,0,4],["legs",1,240,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":45,"test":false,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",2,5,15,0,1],["n9090",2,5,15,0,1],["dog",3,45,15,0,2],["child",1,90,15,0,2],["low",2,45,15,0,2],["fly",3,45,15,0,3],["ham",2,45,15,0,3],["twist",1,60,15,0,3],["birddog",2,6,15,0,4],["bal",2,20,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,5,30,0,1],["rock",1,5,30,0,1],["thread",1,5,30,0,1],["bridge",2,8,60,0,2],["rdl",2,8,60,0,2],["slide",2,8,60,0,2],["ham",2,30,20,1,3],["half",2,30,20,1,3],["fly",2,30,20,0,3],["aslr",2,5,45,0,4],["birddog",2,6,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["thread",1,5,30,0,1],["cars",1,5,30,0,1],["dog",3,30,15,0,2],["low",3,30,15,0,2],["war1",2,30,15,0,2],["war2",2,30,15,0,2],["pigeon",2,30,20,0,3],["hipflex",2,30,20,0,3],["ham",2,30,20,0,3],["bal",3,20,30,0,4],["plank",2,20,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["bridge",2,8,60,0,2],["split",2,8,60,0,2],["deadbug",1,6,30,0,2],["hipflex",2,30,20,1,3],["half",2,30,20,1,3],["ham",2,30,20,0,3],["pigeon",2,30,20,0,3],["aslr",2,5,45,0,4],["lungeiso",2,20,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":45,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["cars",1,5,15,0,1],["thread",1,5,15,0,1],["n9090",1,5,15,0,1],["rock",1,5,15,0,1],["dog",3,30,15,0,2],["low",2,30,15,0,2],["birddog",2,6,15,0,2],["hipflex",2,30,15,0,3],["fly",3,30,15,0,3],["ham",3,30,15,0,3],["deadbug",2,6,15,0,4],["bal",2,20,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["thread",2,5,30,0,1],["cars",1,5,30,0,1],["hang",2,15,60,0,2],["scap",2,8,60,0,2],["row",2,8,60,0,2],["press",2,8,60,0,2],["pull",2,8,60,0,2],["dog",2,30,15,0,3],["fly",2,30,20,0,3],["twist",1,60,30,0,3],["deadbug",1,6,30,0,4],["splank",2,20,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,5,30,0,1],["split",2,8,60,0,2],["goblet",2,8,60,0,2],["hipflex",2,30,20,1,3],["half",2,30,20,1,3],["ham",2,30,20,0,3],["frog",2,30,20,0,3],["aslr",2,5,45,0,4],["lungeiso",2,20,30,0,4],["legs",1,330,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":45,"test":true,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["n9090",1,5,15,0,1],["dog",2,45,15,0,2],["child",1,90,15,0,2],["low",2,45,15,0,2],["pigeon",2,45,15,0,3],["ham",2,45,15,0,3],["frog",2,45,15,0,3],["birddog",1,6,15,0,4],["bal",2,20,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,5,30,0,1],["rdl",2,10,60,0,2],["goblet",2,10,60,0,2],["ham",2,45,20,1,3],["half",2,45,20,1,3],["fly",2,45,20,0,3],["aslr",2,6,45,0,4],["birddog",1,8,30,0,4],["twist",1,60,30,0,5],["breath",1,300,30,0,5]]},{"type":"B","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["cars",1,5,30,0,1],["dog",2,40,15,0,2],["low",2,40,15,0,2],["war1",2,40,15,0,2],["tri",2,40,15,0,2],["fly",2,45,20,0,3],["hipflex",2,45,20,0,3],["ham",2,45,20,0,3],["bal",2,25,30,0,4],["splank",2,25,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["lungeiso",2,25,30,0,2],["deadbug",1,8,30,0,2],["hipflex",2,45,20,1,3],["half",2,45,20,1,3],["splits",2,30,20,1,3],["frog",2,45,20,0,3],["aslr",2,6,45,0,4],["bal",2,25,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":46,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["cars",1,5,15,0,1],["thread",1,5,15,0,1],["n9090",2,5,15,0,1],["rock",2,5,15,0,1],["dog",2,40,15,0,2],["low",2,40,15,0,2],["birddog",1,8,15,0,2],["half",2,45,15,0,3],["frog",2,45,15,0,3],["ham",2,45,15,0,3],["deadbug",1,8,15,0,4],["bal",2,25,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,5,30,0,1],["hang",2,20,60,0,2],["knee",2,10,60,0,2],["row",2,10,60,0,2],["push",2,10,60,0,2],["pull",2,10,60,0,2],["dog",2,40,15,0,3],["frog",2,45,20,0,3],["twist",1,60,30,0,3],["plank",2,25,30,0,4],["splank",2,25,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,5,30,0,1],["split",2,10,60,0,2],["hipflex",2,45,20,1,3],["half",2,45,20,1,3],["splits",2,30,20,1,3],["frog",2,45,20,0,3],["aslr",2,6,45,0,4],["lungeiso",2,25,30,0,4],["legs",1,180,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":45,"test":false,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",2,5,15,0,1],["n9090",2,5,15,0,1],["dog",3,55,15,0,2],["child",1,90,15,0,2],["low",2,55,15,0,2],["fly",2,60,15,0,3],["ham",2,60,15,0,3],["twist",1,60,15,0,3],["birddog",1,8,15,0,4],["bal",2,25,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,5,30,0,1],["bridge",2,10,60,0,2],["rdl",2,10,60,0,2],["slide",2,10,60,0,2],["ham",2,45,20,1,3],["half",2,45,20,1,3],["fly",2,45,20,0,3],["aslr",2,6,45,0,4],["birddog",1,8,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["dog",2,40,15,0,2],["low",2,40,15,0,2],["war1",2,40,15,0,2],["war2",2,40,15,0,2],["pigeon",2,45,20,0,3],["hipflex",2,45,20,0,3],["ham",2,45,20,0,3],["bal",2,25,30,0,4],["plank",2,25,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["split",2,10,60,0,2],["hipflex",2,45,20,1,3],["half",2,45,20,1,3],["splits",2,30,20,1,3],["pigeon",2,45,20,0,3],["aslr",2,6,45,0,4],["lungeiso",2,25,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":46,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["cars",1,5,15,0,1],["thread",1,5,15,0,1],["n9090",2,5,15,0,1],["rock",2,5,15,0,1],["dog",2,40,15,0,2],["low",2,40,15,0,2],["birddog",1,8,15,0,2],["hipflex",2,45,15,0,3],["fly",2,45,15,0,3],["ham",2,45,15,0,3],["deadbug",1,8,15,0,4],["bal",2,25,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,5,30,0,1],["hang",2,20,60,0,2],["scap",2,10,60,0,2],["row",2,10,60,0,2],["press",2,10,60,0,2],["pull",2,10,60,0,2],["dog",2,40,15,0,3],["fly",2,45,20,0,3],["twist",1,60,30,0,3],["deadbug",1,8,30,0,4],["splank",2,25,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,5,30,0,1],["split",2,10,60,0,2],["goblet",2,10,60,0,2],["hipflex",2,45,20,1,3],["half",2,45,20,1,3],["splits",2,30,20,1,3],["aslr",2,6,45,0,4],["lungeiso",2,25,30,0,4],["legs",1,180,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":45,"test":false,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",1,5,15,0,1],["n9090",2,5,15,0,1],["dog",2,55,15,0,2],["child",1,90,15,0,2],["low",2,55,15,0,2],["pigeon",2,60,15,0,3],["ham",2,60,15,0,3],["frog",2,60,15,0,3],["birddog",1,8,15,0,4],["bal",2,25,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,5,30,0,1],["rock",1,5,30,0,1],["thread",1,5,30,0,1],["sbridge",2,10,60,0,2],["rdl",2,10,60,0,2],["goblet",2,10,60,0,2],["ham",1,45,20,1,3],["half",2,45,20,1,3],["fly",2,45,20,0,3],["aslr",1,6,45,0,4],["birddog",1,8,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,5,30,0,1],["thread",1,5,30,0,1],["cars",1,5,30,0,1],["dog",2,40,15,0,2],["low",2,40,15,0,2],["war1",2,40,15,0,2],["tri",2,40,15,0,2],["fly",2,45,20,0,3],["hipflex",1,45,20,0,3],["ham",2,45,20,0,3],["bal",2,25,30,0,4],["splank",2,25,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",2,5,30,0,1],["n9090",1,5,30,0,1],["bridge",2,10,60,0,2],["lungeiso",2,25,30,0,2],["deadbug",1,8,30,0,2],["hipflex",1,45,20,1,3],["half",2,45,20,1,3],["splits",1,30,20,1,3],["frog",1,45,20,0,3],["aslr",2,6,45,0,4],["bal",1,25,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":45,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["cars",1,5,15,0,1],["thread",1,5,15,0,1],["n9090",1,5,15,0,1],["rock",1,5,15,0,1],["dog",2,40,15,0,2],["low",2,40,15,0,2],["birddog",2,8,15,0,2],["half",2,45,15,0,3],["frog",2,45,15,0,3],["ham",2,45,15,0,3],["deadbug",1,8,15,0,4],["bal",1,25,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["thread",2,5,30,0,1],["cars",1,5,30,0,1],["hang",2,20,60,0,2],["knee",2,10,60,0,2],["row",1,10,60,0,2],["push",2,10,60,0,2],["pull",2,10,60,0,2],["dog",2,40,15,0,3],["frog",2,45,20,0,3],["twist",1,60,30,0,3],["plank",2,25,30,0,4],["splank",2,25,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,5,30,0,1],["cars",1,5,30,0,1],["n9090",1,5,30,0,1],["split",1,10,60,0,2],["bandwalk",1,10,60,0,2],["bridge",2,10,60,0,2],["hipflex",1,45,20,1,3],["half",1,45,20,1,3],["splits",1,30,20,1,3],["frog",1,45,20,0,3],["aslr",2,6,45,0,4],["lungeiso",1,25,30,0,4],["legs",1,210,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":46,"test":true,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",2,5,15,0,1],["n9090",2,5,15,0,1],["dog",1,55,15,0,2],["child",1,90,15,0,2],["low",1,55,15,0,2],["fly",2,60,15,0,3],["ham",1,60,15,0,3],["twist",1,60,15,0,3],["birddog",1,8,15,0,4],["bal",1,25,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["rdl",2,10,60,0,2],["slide",2,10,60,0,2],["ham",2,60,20,1,3],["half",2,60,20,1,3],["fly",2,60,20,0,3],["aslr",2,6,45,0,4],["birddog",1,8,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["war1",2,45,15,0,2],["pigeon",2,60,20,0,3],["hipflex",2,60,20,0,3],["ham",2,60,20,0,3],["bal",2,30,30,0,4],["plank",2,30,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["split",2,10,60,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,40,20,1,3],["aslr",2,6,45,0,4],["lungeiso",2,30,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":45,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["cars",1,6,15,0,1],["n9090",1,6,15,0,1],["rock",1,6,15,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["birddog",1,8,15,0,2],["hipflex",2,60,15,0,3],["fly",2,60,15,0,3],["ham",2,60,15,0,3],["deadbug",1,8,15,0,4],["bal",2,30,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,6,30,0,1],["hang",2,25,60,0,2],["scap",2,10,60,0,2],["row",2,10,60,0,2],["press",2,10,60,0,2],["pull",2,10,60,0,2],["dog",2,45,15,0,3],["twist",1,60,30,0,3],["deadbug",1,8,30,0,4],["splank",2,30,30,0,4],["child",1,90,30,0,5],["breath",1,180,30,0,5]]},{"type":"F","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["split",2,10,60,0,2],["goblet",2,10,60,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,40,20,1,3],["aslr",2,6,45,0,4],["legs",1,180,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":45,"test":false,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",1,6,15,0,1],["n9090",1,6,15,0,1],["dog",2,60,15,0,2],["child",1,90,15,0,2],["low",2,60,15,0,2],["pigeon",2,60,15,0,3],["ham",2,60,15,0,3],["frog",2,60,15,0,3],["birddog",1,8,15,0,4],["bal",2,30,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["rdl",2,10,60,0,2],["goblet",2,10,60,0,2],["ham",2,60,20,1,3],["half",2,60,20,1,3],["fly",2,60,20,0,3],["aslr",2,6,45,0,4],["birddog",1,8,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["war1",2,45,15,0,2],["tri",2,45,15,0,2],["hipflex",2,60,20,0,3],["ham",2,60,20,0,3],["bal",2,30,30,0,4],["splank",2,30,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["lungeiso",2,30,30,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,40,20,1,3],["frog",2,60,20,0,3],["aslr",2,6,45,0,4],["bal",2,30,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":45,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["cars",1,6,15,0,1],["n9090",1,6,15,0,1],["rock",1,6,15,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["birddog",1,8,15,0,2],["half",2,60,15,0,3],["frog",2,60,15,0,3],["ham",2,60,15,0,3],["deadbug",1,8,15,0,4],["bal",2,30,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,6,30,0,1],["hang",2,25,60,0,2],["knee",2,10,60,0,2],["row",2,10,60,0,2],["push",2,10,60,0,2],["pull",2,10,60,0,2],["dog",2,45,15,0,3],["frog",2,60,20,0,3],["twist",1,60,30,0,3],["plank",2,30,30,0,4],["splank",2,30,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["split",2,10,60,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,40,20,1,3],["aslr",2,6,45,0,4],["lungeiso",2,30,30,0,4],["legs",1,180,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":44,"test":false,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",1,6,15,0,1],["n9090",2,6,15,0,1],["dog",2,60,15,0,2],["child",1,90,15,0,2],["low",2,60,15,0,2],["fly",2,60,15,0,3],["ham",2,60,15,0,3],["twist",1,60,15,0,3],["birddog",1,8,15,0,4],["bal",2,30,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,6,30,0,1],["rock",1,6,30,0,1],["thread",1,6,30,0,1],["bridge",2,10,60,0,2],["rdl",2,10,60,0,2],["slide",2,10,60,0,2],["ham",1,60,20,1,3],["half",1,60,20,1,3],["fly",1,60,20,0,3],["aslr",1,6,45,0,4],["birddog",1,8,30,0,4],["twist",1,60,30,0,5],["breath",1,150,30,0,5]]},{"type":"B","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["thread",1,6,30,0,1],["cars",1,6,30,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["war1",2,45,15,0,2],["war2",1,45,15,0,2],["pigeon",1,60,20,0,3],["hipflex",1,60,20,0,3],["ham",1,60,20,0,3],["bal",2,30,30,0,4],["plank",2,30,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,6,30,0,1],["n9090",1,6,30,0,1],["bridge",2,10,60,0,2],["split",1,10,60,0,2],["deadbug",1,8,30,0,2],["hipflex",1,60,20,1,3],["half",1,60,20,1,3],["splits",1,40,20,1,3],["pigeon",1,60,20,0,3],["aslr",1,6,45,0,4],["lungeiso",2,30,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":44,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["cars",1,6,15,0,1],["thread",1,6,15,0,1],["n9090",1,6,15,0,1],["rock",1,6,15,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["birddog",1,8,15,0,2],["hipflex",1,60,15,0,3],["fly",2,60,15,0,3],["ham",2,60,15,0,3],["deadbug",1,8,15,0,4],["bal",1,30,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["thread",1,6,30,0,1],["cars",1,6,30,0,1],["hang",2,25,60,0,2],["scap",2,10,60,0,2],["row",1,10,60,0,2],["press",2,10,60,0,2],["pull",2,10,60,0,2],["dog",2,45,15,0,3],["fly",2,60,20,0,3],["twist",1,60,30,0,3],["deadbug",1,8,30,0,4],["splank",2,30,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["cars",1,6,30,0,1],["n9090",1,6,30,0,1],["split",1,10,60,0,2],["goblet",1,10,60,0,2],["sbridge",1,10,60,0,2],["hipflex",1,60,20,1,3],["half",1,60,20,1,3],["splits",1,40,20,1,3],["frog",2,60,20,0,3],["aslr",1,6,45,0,4],["lungeiso",2,30,30,0,4],["legs",1,180,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":46,"test":true,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",2,6,15,0,1],["n9090",2,6,15,0,1],["dog",1,60,15,0,2],["child",1,90,15,0,2],["low",1,60,15,0,2],["pigeon",1,60,15,0,3],["ham",1,60,15,0,3],["frog",1,60,15,0,3],["birddog",1,8,15,0,4],["bal",1,30,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["rdl",2,8,60,0,2],["goblet",2,8,60,0,2],["ham",2,60,20,1,3],["half",2,60,20,1,3],["fly",2,60,20,0,3],["aslr",2,8,45,0,4],["birddog",1,10,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["war1",2,45,15,0,2],["tri",2,45,15,0,2],["hipflex",2,60,20,0,3],["ham",2,60,20,0,3],["bal",2,35,30,0,4],["splank",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["lungeiso",2,35,30,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,45,20,1,3],["frog",2,60,20,0,3],["aslr",2,8,45,0,4],["bal",2,35,30,0,4],["breath",1,120,30,0,5]]},{"type":"D","min":44,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["n9090",1,6,15,0,1],["rock",1,6,15,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["birddog",1,10,15,0,2],["half",2,60,15,0,3],["frog",2,60,15,0,3],["ham",2,60,15,0,3],["deadbug",1,10,15,0,4],["bal",2,35,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,6,30,0,1],["hang",2,30,60,0,2],["knee",2,8,60,0,2],["row",2,8,60,0,2],["push",2,8,60,0,2],["pull",2,8,60,0,2],["dog",2,45,15,0,3],["frog",2,60,20,0,3],["twist",1,60,30,0,3],["plank",2,35,30,0,4],["splank",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["split",2,8,60,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,45,20,1,3],["aslr",2,8,45,0,4],["legs",1,240,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":45,"test":false,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",1,6,15,0,1],["n9090",2,6,15,0,1],["dog",2,60,15,0,2],["child",1,90,15,0,2],["low",2,60,15,0,2],["fly",2,60,15,0,3],["ham",2,60,15,0,3],["twist",1,60,15,0,3],["birddog",1,10,15,0,4],["bal",2,35,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["rdl",2,8,60,0,2],["slide",2,8,60,0,2],["ham",2,60,20,1,3],["half",2,60,20,1,3],["fly",2,60,20,0,3],["aslr",2,8,45,0,4],["birddog",1,10,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["war1",2,45,15,0,2],["pigeon",2,60,20,0,3],["hipflex",2,60,20,0,3],["ham",2,60,20,0,3],["bal",2,35,30,0,4],["plank",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["split",2,8,60,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,45,20,1,3],["aslr",2,8,45,0,4],["lungeiso",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":44,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["n9090",1,6,15,0,1],["rock",1,6,15,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["birddog",1,10,15,0,2],["hipflex",2,60,15,0,3],["fly",2,60,15,0,3],["ham",2,60,15,0,3],["deadbug",1,10,15,0,4],["bal",2,35,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,6,30,0,1],["hang",2,30,60,0,2],["scap",2,8,60,0,2],["row",2,8,60,0,2],["press",2,8,60,0,2],["pull",2,8,60,0,2],["dog",2,45,15,0,3],["fly",2,60,20,0,3],["twist",1,60,30,0,3],["deadbug",1,10,30,0,4],["splank",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["split",2,8,60,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,45,20,1,3],["aslr",2,8,45,0,4],["legs",1,240,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":46,"test":false,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",1,6,15,0,1],["n9090",1,6,15,0,1],["dog",2,60,15,0,2],["child",1,90,15,0,2],["low",2,60,15,0,2],["pigeon",2,60,15,0,3],["ham",2,60,15,0,3],["frog",2,60,15,0,3],["birddog",1,10,15,0,4],["bal",2,35,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["rdl",2,8,60,0,2],["goblet",2,8,60,0,2],["ham",2,60,20,1,3],["half",2,60,20,1,3],["fly",2,60,20,0,3],["aslr",2,8,45,0,4],["birddog",1,10,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["war1",2,45,15,0,2],["tri",2,45,15,0,2],["hipflex",2,60,20,0,3],["ham",2,60,20,0,3],["bal",2,35,30,0,4],["splank",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["lungeiso",2,35,30,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,45,20,1,3],["frog",2,60,20,0,3],["aslr",2,8,45,0,4],["bal",2,35,30,0,4],["breath",1,120,30,0,5]]},{"type":"D","min":44,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["n9090",1,6,15,0,1],["rock",1,6,15,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["birddog",1,10,15,0,2],["half",2,60,15,0,3],["frog",2,60,15,0,3],["ham",2,60,15,0,3],["deadbug",1,10,15,0,4],["bal",2,35,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,6,30,0,1],["hang",2,30,60,0,2],["knee",2,8,60,0,2],["row",2,8,60,0,2],["push",2,8,60,0,2],["pull",2,8,60,0,2],["dog",2,45,15,0,3],["frog",2,60,20,0,3],["twist",1,60,30,0,3],["plank",2,35,30,0,4],["splank",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":44,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["split",2,8,60,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,45,20,1,3],["aslr",2,8,45,0,4],["legs",1,240,30,0,5],["breath",1,120,30,0,5]]},{"type":"G","min":45,"test":false,"rows":[["cat",1,90,15,0,0],["march",1,150,15,0,0],["thread",1,6,15,0,1],["n9090",2,6,15,0,1],["dog",2,60,15,0,2],["child",1,90,15,0,2],["low",2,60,15,0,2],["fly",2,60,15,0,3],["ham",2,60,15,0,3],["twist",1,60,15,0,3],["birddog",1,10,15,0,4],["bal",2,35,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"A","min":45,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["rock",1,6,30,0,1],["rdl",2,8,60,0,2],["slide",2,8,60,0,2],["ham",2,60,20,1,3],["half",2,60,20,1,3],["fly",2,60,20,0,3],["aslr",2,8,45,0,4],["birddog",1,10,30,0,4],["twist",1,60,30,0,5],["breath",1,120,30,0,5]]},{"type":"B","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["war1",2,45,15,0,2],["pigeon",2,60,20,0,3],["hipflex",2,60,20,0,3],["ham",2,60,20,0,3],["bal",2,35,30,0,4],["plank",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"C","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["n9090",1,6,30,0,1],["split",2,8,60,0,2],["hipflex",2,60,20,1,3],["half",2,60,20,1,3],["splits",2,45,20,1,3],["aslr",2,8,45,0,4],["lungeiso",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"D","min":44,"test":false,"rows":[["march",1,150,15,0,0],["cat",1,90,15,0,0],["n9090",1,6,15,0,1],["rock",1,6,15,0,1],["dog",2,45,15,0,2],["low",2,45,15,0,2],["birddog",1,10,15,0,2],["hipflex",2,60,15,0,3],["fly",2,60,15,0,3],["ham",2,60,15,0,3],["deadbug",1,10,15,0,4],["bal",2,35,15,0,4],["legs",1,180,15,0,5],["breath",1,120,15,0,5]]},{"type":"E","min":46,"test":false,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["wgs",1,6,30,0,0],["cars",1,6,30,0,1],["hang",2,30,60,0,2],["scap",2,8,60,0,2],["row",2,8,60,0,2],["press",2,8,60,0,2],["pull",2,8,60,0,2],["dog",2,45,15,0,3],["fly",2,60,20,0,3],["twist",1,60,30,0,3],["deadbug",1,10,30,0,4],["splank",2,35,30,0,4],["child",1,90,30,0,5],["breath",1,120,30,0,5]]},{"type":"F","min":45,"test":true,"rows":[["march",1,150,30,0,0],["cat",1,90,30,0,0],["rock",1,6,30,0,1],["split",2,8,60,0,2],["hipflex",2,60,20,0,3],["half",2,60,20,0,3],["splits",2,45,20,0,3],["aslr",2,8,45,0,4],["legs",1,180,30,0,5],["breath",1,120,30,0,5]]}]};
 const $=s=>document.querySelector(s),app=$('#app'),nav=$('#nav');
-const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const blank=()=>({start:today(),dates:[]});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const isDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s);
+const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+const arr=v=>Array.isArray(v)?v:[];
 
-function read(k){
- try{
-  let v=JSON.parse(localStorage.getItem(k));
-  return v&&Array.isArray(v.dates)&&v.start?v:blank()
- }catch{return blank()}
+/* ДАННЫЕ. Поля start и dates остаются как в прошлой версии. */
+const blank=()=>({start:today(),dates:[],v:2,done:{},sessions:[],measures:{},settings:{weak:'',daily:true,at:0}});
+function normalize(v){
+ const b=blank();v=obj(v);
+ return {start:isDate(v.start)?v.start:b.start,dates:[...new Set(arr(v.dates).filter(isDate))].sort(),v:2,
+  done:Object.fromEntries(Object.entries(obj(v.done)).filter(([k,d])=>k>=1&&k<=90&&isDate(d))),
+  sessions:arr(v.sessions).filter(s=>s&&s.id&&isDate(s.date)),
+  measures:Object.fromEntries(Object.entries(obj(v.measures)).filter(([k])=>isDate(k))),
+  settings:{...b.settings,...obj(v.settings)}};
 }
-
-let key='training-v1',data=read(key),page='home',index=0;
-let timer={left:0,end:0,running:false};
-let user=null,auth=null,db=null,sdk=null,status='';
-
-function save(){
- try{localStorage.setItem(key,JSON.stringify(data))}
- catch{status='Не удалось сохранить данные на устройстве.'}
- if(user)sync()
+function merge(a,b){
+ a=normalize(a);b=normalize(b);
+ const done={...a.done};
+ for(const [k,d] of Object.entries(b.done))if(!done[k]||d<done[k])done[k]=d;
+ const ses=new Map([...a.sessions,...b.sessions].map(s=>[s.id,s]));
+ const measures={...a.measures};
+ for(const [d,m] of Object.entries(b.measures))if(!measures[d]||(+obj(m).at||0)>(+obj(measures[d]).at||0))measures[d]=m;
+ return {start:a.start<b.start?a.start:b.start,dates:[...new Set([...a.dates,...b.dates])].sort(),v:2,done,
+  sessions:[...ses.values()].sort((x,y)=>String(x.id).localeCompare(String(y.id))),measures,
+  settings:(+b.settings.at||0)>(+a.settings.at||0)?b.settings:a.settings};
 }
+function read(k){try{return normalize(JSON.parse(localStorage.getItem(k)))}catch{return blank()}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{status='Не удалось сохранить данные на устройстве.';return false}}
 
-function day(){
- return Math.min(90,Math.max(1,Math.round((Date.parse(today())-Date.parse(data.start))/86400000)+1))
+let key='training-v1',data=read(key),status='',page='home';
+let user=null,auth=null,db=null,sdk=null;
+let run=null,viewDay=null,calMonth=today().slice(0,7),lastReport=null,lock=null;
+const save=()=>{store(key,data);if(user)sync()};
+
+/* ПРОГРЕСС */
+const current=()=>{for(let d=1;d<=90;d++)if(!data.done[d])return d;return 91};
+const doneToday=()=>Object.values(data.done).includes(today());
+const canStart=d=>!!data.done[d]||(d===current()&&!(data.settings.daily&&doneToday()));
+/* Ударный режим: каждые 7 дней подряд дают «заморозку» (до 2), она спасает один пропуск. */
+function streakInfo(){
+ const set=new Set(data.dates),frozen=new Set();
+ let n=0,best=0,freeze=0;
+ if(data.dates.length){
+  for(let d=data.dates[0];d<=today();d=addDays(d,1)){
+   if(set.has(d)){n++;if(n%7===0&&freeze<2)freeze++;best=Math.max(best,n)}
+   else if(d<today()){if(freeze&&n){freeze--;frozen.add(d)}else n=0}
+  }
+ }
+ return {n,best,freeze,frozen,set};
 }
+const xp=()=>data.sessions.reduce((s,x)=>s+(+x.xp||0),0);
 
-function streak(){
- let d=new Date(),n=0;
- const fmt=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
- if(!data.dates.includes(fmt(d)))d.setDate(d.getDate()-1);
- while(data.dates.includes(fmt(d))){n++;d.setDate(d.getDate()-1)}
- return n
+/* ПРОГРАММА */
+const PHASES=['Адаптация и база','Сила и мобильность','Гибкость','Интеграция'];
+const phaseOf=d=>d<=21?0:d<=42?1:d<=63?2:3;
+const TESTS=[['splitL','Шпагат, левая впереди: от паха до пола, см',-1],['splitR','Шпагат, правая впереди, см',-1],['legL','Подъём левой ноги: высота пятки, см',1],['legR','Подъём правой ноги, см',1],['reach','Наклон сидя: см за стопы (минус, если не достаёте)',1],['hang','Вис на турнике, с',1],['plankL','Боковая планка слева, с',1],['plankR','Боковая планка справа, с',1]];
+function exercises(d){
+ const day=P.days[d-1],list=day.rows.map(r=>({id:r[0],sets:r[1],val:r[2],rest:r[3],extra:r[4],block:r[5],...P.ex[r[0]]}));
+ if(day.test){let i=0;while(i<list.length&&list[i].block===0)i++;list.splice(i,0,{id:'test',name:'Замеры гибкости и силы',block:-1,sets:1,val:8,unit:'t',per:0,extra:0,rest:0})}
+ return list;
 }
+const sideNames=()=>data.settings.weak==='L'?['левая','правая']:data.settings.weak==='R'?['правая','левая']:['первая (слабая) сторона','вторая сторона'];
+function steps(d){
+ const out=[];
+ exercises(d).forEach((e,i)=>{
+  const [a,b]=sideNames();
+  for(let s=1;s<=e.sets;s++)for(const side of e.per?[a,b]:[''])out.push({i,set:s,side,e});
+  for(let x=0;x<(e.extra||0);x++)out.push({i,set:e.sets+x+1,side:a,e,bonus:true});
+ });
+ return out;
+}
+const amount=e=>e.unit==='t'?'≈ 8 мин':e.unit==='s'?`${e.val} с`:`${e.val} повт.`;
 
-const pages={home:'Главная',plan:'План',work:'Тренировка',stats:'Прогресс',account:'Аккаунт'};
-
+/* ЭКРАНЫ */
+const PAGES={home:'Главная',plan:'Путь',cal:'Календарь',stats:'Аналитика',account:'Аккаунт'};
+function go(p){page=p;render();scrollTo(0,0)}
 function render(){
- nav.innerHTML=Object.entries(pages).map(([k,v])=>`<button data-page="${k}" class="${page===k?'active':''}">${v}</button>`).join('');
-
- if(page==='home'){
-  let n=day(),q=WISDOM[(n-1)%WISDOM.length];
-  app.innerHTML=`<small>МОЙ ДНЕВНИК ЙОГИ</small>
-  <h1>Тренировка</h1>
-  <section class="hero">
-   <div class="row"><h2>День ${n} / 90</h2><b>${Math.round(n/90*100)}%</b></div>
-   <div class="bar"><i style="width:${n/90*100}%"></i></div>
-   <div class="stats">
-    <div class="stat"><b>🔥 ${streak()}</b>Стрик</div>
-    <div class="stat"><b>${data.dates.length}</b>Занятий</div>
-    <div class="stat"><b>45</b>мин план</div>
-   </div>
-  </section>
-  <section class="card">
-   <span class="tag">Прототип</span>
-   <h2>Гибкость и баланс</h2>
-   <p class="muted">Мягкая растяжка. Демо-сессия.</p>
-   <button class="wide" data-action="start">Начать тренировку</button>
-  </section>
-  <section class="card quote">
-   <small>МУДРОСТЬ ДНЯ</small>
-   <p>«${q[0]}»</p><small>${q[1]}</small>
-  </section>`;
- }
-
- if(page==='plan'){
-  app.innerHTML='<h1>План</h1><section class="card"><h2>90 дней</h2><p>Черновик программы</p><div class="item">1–21: база</div><div class="item">22–42: сила</div><div class="item">43–63: гибкость</div><div class="item">64–90: связки</div></section>';
- }
-
- if(page==='stats'){
-  app.innerHTML=`<h1>Прогресс</h1>
-  <section class="card">
-   <h2>🔥 ${streak()} дней подряд</h2>
-   <p>Занятий: ${data.dates.length}</p>
-   <p class="muted">${data.dates.join(' · ')||'Пока нет записей'}</p>
-   <button data-action="export">Экспорт JSON</button>
-   <label>Импорт JSON<input type="file" id="import" accept=".json,application/json"></label>
-  </section>`;
- }
-
- if(page==='account')account();
- if(page==='work')work();
+ nav.innerHTML=Object.entries(PAGES).map(([k,v])=>`<button data-page="${k}" class="${page===k?'active':''}">${v}</button>`).join('');
+ nav.style.display=page==='work'?'none':'flex';
+ ({home,plan,day:dayView,cal,stats,account,work,report}[page]||home)();
 }
-
-function account(){
- app.innerHTML='<h1>Аккаунт</h1><section class="card" id="panel"></section>';
- let p=$('#panel');
-
- if(!auth){
-  p.textContent='Firebase не подключён. Пока прогресс хранится локально.';
-  return;
- }
-
- if(user){
-  p.innerHTML='<p id="email"></p><button data-action="sync">Синхронизировать</button> <button class="secondary" data-action="logout">Выйти</button><p id="status"></p>';
-  $('#email').textContent=user.email;
-  $('#status').textContent=status;
-  return;
- }
-
- p.innerHTML='<form id="login"><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Пароль<input type="password" name="password" minlength="6" autocomplete="current-password"></label><button>Войти</button> <button type="button" class="secondary" data-action="register">Регистрация</button> <button type="button" class="secondary" data-action="reset">Восстановить пароль</button></form><p id="status"></p>';
- $('#status').textContent=status;
- $('#login').onsubmit=e=>{e.preventDefault();login('signin')}
+function weekRow(info){
+ const t=new Date(),mon=addDays(today(),-((t.getDay()+6)%7));
+ return `<div class="week">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n,i)=>{const d=addDays(mon,i),on=info.set.has(d);return `<div>${n}<span class="dot ${on?'on':''}">${on?'✓':info.frozen.has(d)?'❄️':''}</span></div>`}).join('')}</div>`;
 }
-
-function msg(s){
- status=s;
- if($('#status'))$('#status').textContent=s;
-}
-
-// СХЕМАТИЧЕСКАЯ АНИМАЦИЯ УПРАЖНЕНИЙ
-const POSES={
- cat:[
- {h:[84,77],n:[107,94],s:[113,100],p:[61,103],e:[117,123],w:[120,150],k:[57,127],a:[58,150],e2:[108,124],w2:[108,150],k2:[72,126],a2:[73,150]},
- {h:[83,53],n:[101,66],s:[111,83],p:[60,82],e:[116,117],w:[120,150],k:[57,119],a:[58,150],e2:[105,117],w2:[108,150],k2:[71,118],a2:[73,150]}
- ],
- half:[
- {h:[116,57],n:[104,74],s:[94,85],p:[71,108],e:[108,105],w:[126,142],k:[96,127],a:[126,148],e2:[92,109],w2:[105,145],k2:[66,133],a2:[81,150]},
- {h:[123,91],n:[106,96],s:[94,100],p:[68,113],e:[111,123],w:[132,147],k:[98,131],a:[130,148],e2:[98,124],w2:[112,148],k2:[65,133],a2:[81,150]}
- ],
- lunge:[
- {h:[84,35],n:[84,53],s:[84,64],p:[82,105],e:[99,83],w:[110,103],k:[118,115],a:[118,149],e2:[70,83],w2:[76,104],k2:[58,139],a2:[35,150]},
- {h:[91,38],n:[90,55],s:[90,66],p:[88,110],e:[104,88],w:[117,108],k:[122,116],a:[118,149],e2:[75,88],w2:[81,108],k2:[58,140],a2:[35,150]}
- ],
- frog:[
- {h:[90,54],n:[90,70],s:[90,80],p:[90,111],e:[70,103],w:[70,130],k:[65,130],a:[75,149],e2:[110,103],w2:[110,130],k2:[115,130],a2:[105,149]},
- {h:[90,60],n:[90,76],s:[90,85],p:[90,116],e:[70,108],w:[70,130],k:[48,126],a:[65,148],e2:[110,108],w2:[110,130],k2:[132,126],a2:[115,148]}
- ]
-};
-
-const animationNames=['cat','half','half','lunge','lunge','frog'];
-
-function motion(i){
- const poses=POSES[animationNames[i]];
- const limbs=[['s','e','w'],['s','e2','w2'],['p','k','a'],['p','k2','a2']];
-
- function frame(t){
-  let v=(1-Math.cos(t*Math.PI*2))/2,pts={};
-  for(const k of Object.keys(poses[0])){
-   pts[k]=poses[0][k].map((x,j)=>x+(poses[1][k][j]-x)*v);
-  }
-
-  let mirror=EXERCISES[i].name.includes('правая');
-  const line=keys=>`<polyline points="${keys.map(k=>pts[k].join(',')).join(' ')}" fill="none" stroke="#6546ba" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-  return `<g ${mirror?'transform="translate(180 0) scale(-1 1)"':''}>
-   ${limbs.map(line).join('')}
-   ${line(['p','s','n'])}
-   <circle cx="${pts.h[0]}" cy="${pts.h[1]}" r="10" fill="#6546ba"/>
-   <path d="M${pts.n.join(' ')} L${pts.h.join(' ')}" stroke="#6546ba" stroke-width="7" stroke-linecap="round"/>
-  </g>`;
- }
- return {frame};
-}
-
-let motionHandle=0,motionStart=0,motionPaused=false;
-
-function stopMotion(){
- cancelAnimationFrame(motionHandle);
- motionHandle=0;
-}
-
-function startMotion(){
- stopMotion();
- motionPaused=false;
- motionStart=performance.now();
- const svg=$('#figure');
- if(!svg)return;
-
- const m=motion(index);
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
- const draw=now=>{
-  if(!svg.isConnected)return;
-  if(!motionPaused)svg.innerHTML=m.frame(reduced?0:(now-motionStart)/6000);
-  motionHandle=requestAnimationFrame(draw);
- };
-
- svg.innerHTML=m.frame(0);
- motionHandle=requestAnimationFrame(draw);
-}
-
-function work(){
+function home(){
+ const s=streakInfo(),c=current(),n=Math.min(c,90),day=P.days[n-1],t=P.types[day.type],count=Object.keys(data.done).length;
+ const resume=savedRun();
+ const msg=s.set.has(today())?'Сегодня уже засчитано. Увидимся завтра!':s.n?'Позанимайтесь сегодня, чтобы не потерять серию.':'Первое занятие зажжёт серию.';
  app.innerHTML=`<h1>Тренировка</h1>
- <section class="card">
-  <span class="tag">${index+1} / ${EXERCISES.length}</span>
-  <h2>${EXERCISES[index].name}</h2>
-  <div class="motion-panel">
-   <svg viewBox="0 0 180 165" role="img" aria-label="Схема движения упражнения">
-    <path d="M12 151 H168" stroke="#b6a8d7" stroke-width="2"/>
-    <g id="figure"></g>
-   </svg>
-   <button class="secondary" data-action="motion">Пауза анимации</button>
-   <small>Схема движения, не замена инструкции по технике.</small>
-  </div>
-  <div class="timer" id="clock"></div>
-  <div class="row">
-   <button data-action="toggle" id="toggle">${timer.running?'Пауза':'Старт'}</button>
-   <button class="secondary" data-action="restart">Сброс</button>
-  </div>
-  <button class="wide" data-action="next">${index===EXERCISES.length-1?'Завершить':'Далее'}</button>
- </section>`;
+ <section class="card streak"><div class="row"><div><div class="num">🔥 ${s.n}</div><b>дней подряд</b></div><div>❄️ Заморозки: ${s.freeze}<br>🏆 Рекорд: ${s.best}<br>⭐ Опыт: ${xp()}</div></div>${weekRow(s)}<p style="margin:12px 0 0">${msg}</p></section>
+ <section class="hero"><div class="row"><h2>Пройдено ${count} / 90</h2><b>${Math.round(count/90*100)}%</b></div><div class="bar"><i style="width:${count/90*100}%"></i></div>
+ ${c>90?'<p><b>Программа пройдена! 🎉</b> Любой день можно повторить.</p>':`<span class="tag">День ${n} · ${esc(PHASES[phaseOf(n)])}</span><span class="tag">${esc(t[2])} нагрузка</span><h2>${esc(t[0])}</h2><p>${esc(t[1])}. Около ${day.min} мин.</p>
+ ${canStart(n)?`<button class="wide" data-start="${n}">Начать урок ${n}</button>`:'<p><b>Урок выполнен ✓</b> Следующий откроется завтра.</p>'}`}
+ ${resume?`<button class="wide secondary" data-action="resume">Продолжить незаконченный урок ${resume.day}</button>`:''}</section>
+ ${data.settings.weak?'':`<section class="card warn"><h3>Какая нога впереди в той стороне шпагата, что хуже?</h3><div class="row"><button data-weak="L">Левая</button><button data-weak="R">Правая</button></div></section>`}`;
+}
+function plan(){
+ const c=current();
+ app.innerHTML='<h1>Путь</h1><p class="muted">Пройдите урок, чтобы открыть следующий. Нажмите на любой день, чтобы посмотреть состав.</p>'+PHASES.map((name,p)=>{
+  const from=[1,22,43,64][p],to=[21,42,63,90][p],open=c>=from;
+  let nodes='';for(let d=from;d<=to;d++)nodes+=`<button class="node ${data.done[d]?'done':d===c?'now':''}" data-view="${d}" aria-label="День ${d}${data.done[d]?', пройден':d>c?', закрыт':''}">${data.done[d]?'✓':d>c?'🔒':d}</button>`;
+  const got=Object.keys(data.done).filter(k=>+k>=from&&+k<=to).length;
+  return `<section class="card"><h2>${open?'':'🔒 '}Этап ${p+1}. ${name}</h2><small>Дни ${from}–${to} · пройдено ${got} из ${to-from+1}${open?'':` · откроется после этапа ${p}`}</small><div class="bar"><i style="width:${got/(to-from+1)*100}%"></i></div><div class="path">${nodes}</div></section>`;
+ }).join('');
+}
+function cardHtml(e){
+ if(e.id==='test')return '<p>Сделайте тесты после разминки и впишите результаты ниже. Растяжение — не сильнее 5 из 10.</p>';
+ const row=(t,v)=>`<p><b>${t}:</b> ${esc(v)}</p>`;
+ return `${row('Название (англ.)',e.en)}${row('Категория',P.kinds[e.kind])}${row('Цель',e.goal)}${row('Мышцы',e.muscles)}${row('Оборудование',e.equip)}${row('Исходное положение',e.start)}<b>Техника:</b><ol>${e.steps.split(';').map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${row('Дыхание',e.breath)}${row('Подходы',e.sets+' × '+amount(e)+(e.extra?' и ещё 1 для слабой стороны':''))}${row('Отдых',e.rest+' с')}${row('Сторона',e.per?'каждая, начиная со слабой':'обе вместе')}${row('Ошибки',e.mistakes)}${row('Осторожно',e.caution)}${row('Легче',e.easy)}${row('Сложнее',e.hard)}${row('Замена',e.alt)}${row('Связь с программой',e.link)}`;
+}
+function dayView(){
+ const d=viewDay,day=P.days[d-1],t=P.types[day.type],c=current();
+ app.innerHTML=`<button class="secondary" data-page="plan">← К пути</button><h1>День ${d}</h1>
+ <section class="card"><span class="tag">${esc(PHASES[phaseOf(d)])}</span><span class="tag">${esc(t[2])} нагрузка</span><span class="tag">≈ ${day.min} мин</span><h2>${esc(t[0])}</h2><p>${esc(t[1])}</p>
+ ${canStart(d)?`<button class="wide" data-start="${d}">${data.done[d]?'Повторить урок':'Начать урок'}</button>`:`<button class="wide" disabled>🔒 ${d===c?'Откроется завтра':'Сначала пройдите день '+c}</button>`}</section>
+ <section class="card">${exercises(d).map((e,i)=>`<details class="item"><summary>${i+1}. ${esc(e.name)} — ${e.sets} × ${amount(e)}</summary>${cardHtml(e)}</details>`).join('')}</section>`;
+}
+function cal(){
+ const s=streakInfo(),[y,m]=calMonth.split('-').map(Number),first=(new Date(y,m-1,1).getDay()+6)%7,len=new Date(y,m,0).getDate();
+ let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+ let month=0;
+ for(let i=1;i<=len;i++){
+  const d=`${calMonth}-${String(i).padStart(2,'0')}`,on=s.set.has(d);if(on)month++;
+  const cls=on?'done':s.frozen.has(d)?'ice':(data.dates.length&&d>data.dates[0]&&d<today())?'miss':'';
+  cells+=`<span class="${cls} ${d===today()?'today':''}" title="${on?'занятие':s.frozen.has(d)?'заморозка':''}">${s.frozen.has(d)?'❄️':i}</span>`;
+ }
+ const title=new Date(y,m-1,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+ app.innerHTML=`<h1>Календарь</h1><section class="card"><div class="row"><button class="secondary" data-month="-1" aria-label="Предыдущий месяц">‹</button><h2 style="margin:0">${title[0].toUpperCase()+title.slice(1).replace(" г.","")}</h2><button class="secondary" data-month="1" aria-label="Следующий месяц">›</button></div>
+ <div class="cal" style="margin-top:14px">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span class="h">${x}</span>`).join('')}${cells}</div><p class="muted" style="margin-top:12px">Фиолетовый — занятие, ❄️ — заморозка, оранжевая рамка — сегодня.</p></section>
+ <section class="card"><div class="stats"><div class="stat"><b>${month}</b>за месяц</div><div class="stat"><b>${s.n}</b>серия</div><div class="stat"><b>${s.best}</b>рекорд</div></div></section>`;
+}
+function measureForm(){
+ const cur=obj(data.measures[today()]);
+ return `<div class="grid2">${TESTS.map(([k,t])=>`<label><small>${t}</small><input type="number" step="0.5" inputmode="decimal" data-test="${k}" value="${esc(cur[k]??'')}"></label>`).join('')}</div>`;
+}
+function saveMeasures(){
+ const m={};document.querySelectorAll('[data-test]').forEach(i=>{if(i.value!=='')m[i.dataset.test]=+i.value});
+ if(!Object.keys(m).length)return false;
+ data.measures[today()]={...obj(data.measures[today()]),...m,at:Date.now()};save();return true;
+}
+function stats(){
+ const S=data.sessions,mins=S.reduce((a,x)=>a+(+x.min||0),0);
+ const eff=S.filter(x=>x.effort),avg=eff.length?(eff.reduce((a,x)=>a+ +x.effort,0)/eff.length).toFixed(1):'—';
+ const t=new Date(),mon=addDays(today(),-((t.getDay()+6)%7));
+ const weeks=Array.from({length:8},(_,i)=>{const a=addDays(mon,(i-7)*7),b=addDays(a,6);return {a,m:S.filter(x=>x.date>=a&&x.date<=b).reduce((q,x)=>q+(+x.min||0),0)}});
+ const max=Math.max(45,...weeks.map(w=>w.m));
+ const types={};S.forEach(x=>{const n=P.types[x.type]?.[0];if(n)types[n]=(types[n]||0)+1});
+ const dates=Object.keys(data.measures).sort();
+ const cmp=TESTS.map(([k,n,dir])=>{const have=dates.filter(d=>data.measures[d][k]!==undefined);if(!have.length)return '';const a=+data.measures[have[0]][k],b=+data.measures[have.at(-1)][k],diff=Math.round((b-a)*10)/10;return `<tr><td>${n}</td><td>${a}</td><td>${b}</td><td>${diff?(diff*dir>0?'✅ ':'⚠️ ')+(diff>0?'+':'')+diff:'—'}</td></tr>`}).join('');
+ app.innerHTML=`<h1>Аналитика</h1>
+ <section class="card"><div class="stats"><div class="stat"><b>${S.length}</b>тренировок</div><div class="stat"><b>${mins}</b>минут</div><div class="stat"><b>${avg}</b>усилие</div></div></section>
+ <section class="card"><h2>Минуты по неделям</h2><div class="chart">${weeks.map(w=>`<div>${w.m||''}<i style="height:${w.m/max*100}px"></i>${w.a.slice(8)}.${w.a.slice(5,7)}</div>`).join('')}</div></section>
+ <section class="card"><h2>Типы занятий</h2>${Object.entries(types).map(([n,v])=>`<div class="row item"><span>${esc(n)}</span><b>${v}</b></div>`).join('')||'<p class="muted">Появится после первой тренировки.</p>'}</section>
+ <section class="card"><h2>Гибкость: старт и сейчас</h2>${cmp?`<table><tr><th>Тест</th><th>Старт</th><th>Сейчас</th><th>Изм.</th></tr>${cmp}</table>`:'<p class="muted">Замеров пока нет.</p>'}<details><summary>Внести замеры за сегодня</summary>${measureForm()}<button data-action="measures">Сохранить замеры</button></details></section>
+ <section class="card"><h2>История и заметки</h2>${[...S].reverse().slice(0,30).map(x=>`<div class="item"><b>${esc(x.date)}</b> · день ${esc(x.day)} · ${esc(x.min)} мин · выполнено ${esc(x.pct)}%${x.effort?` · усилие ${esc(x.effort)}`:''}${x.pain?' · ⚠️ боль':''}${x.note?`<br><small>${esc(x.note)}</small>`:''}</div>`).join('')||'<p class="muted">Пока пусто.</p>'}</section>`;
+}
+function account(){
+ const st=data.settings;
+ app.innerHTML=`<h1>Аккаунт</h1><section class="card" id="panel"></section>
+ <section class="card"><h2>Настройки</h2><label>Слабая сторона шпагата<select id="weak"><option value="">не выбрана</option><option value="L" ${st.weak==='L'?'selected':''}>левая нога впереди</option><option value="R" ${st.weak==='R'?'selected':''}>правая нога впереди</option></select></label>
+ <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="daily" style="width:auto" ${st.daily?'checked':''}>Открывать не больше одного нового урока в день</label></section>
+ <section class="card"><h2>Резервная копия</h2><button data-action="export">Экспорт JSON</button><label>Импорт JSON<input type="file" id="import" accept=".json,application/json"></label></section>`;
+ const p=$('#panel');
+ if(!auth){p.innerHTML=`<p>${FIREBASE.apiKey?'Подключаем базу данных… Если сообщение не исчезает, проверьте сеть.':'База данных ещё не подключена: в index.html не заполнена конфигурация Firebase. Прогресс хранится на этом устройстве.'}</p><p id="status">${esc(status)}</p>`;return}
+ if(user){p.innerHTML=`<p><b>${esc(user.email)}</b></p><button data-action="sync">Синхронизировать</button> <button class="secondary" data-action="logout">Выйти</button><p id="status">${esc(status)}</p>`;return}
+ p.innerHTML=`<form id="login"><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Пароль<input type="password" name="password" minlength="6" autocomplete="current-password"></label><button>Войти</button> <button type="button" class="secondary" data-action="register">Регистрация</button> <button type="button" class="secondary" data-action="reset">Восстановить пароль</button></form><p id="status">${esc(status)}</p>`;
+ $('#login').onsubmit=e=>{e.preventDefault();login('signin')};
+}
+
+/* ПРОХОЖДЕНИЕ УРОКА */
+const runKey=()=>key+':run';
+const persist=()=>{if(run)store(runKey(),run)};
+function savedRun(){try{const r=JSON.parse(localStorage.getItem(runKey()));return r&&r.date===today()&&r.day>=1&&r.day<=90&&r.mark?r:null}catch{return null}}
+function startRun(d){
+ const old=savedRun();
+ if(old&&!confirm('Есть незаконченный урок. Начать заново и стереть его?'))return;
+ run={day:d,date:today(),at:0,mark:{},spent:0,phase:'work',end:0,left:0,running:false};
+ openRun();
+}
+function openRun(){
+ run.tick=Date.now();
+ if(!run.running&&!run.left)arm();
+ persist();wake();go('work');
+}
+function arm(){const s=steps(run.day)[run.at];run.phase='work';run.running=false;run.left=s.e.unit==='s'?s.e.val*1000:0}
+function clock(){ /* считаем активное время; паузы дольше 3 минут не учитываем */
+ const now=Date.now();if(run.tick)run.spent+=Math.min(now-run.tick,180000);run.tick=now;
+}
+async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch{}}
+function work(){
+ const list=steps(run.day),s=list[run.at],e=s.e,total=exercises(run.day).length,done=Object.values(run.mark).filter(v=>v===1).length;
+ const rest=run.phase==='rest';
+ app.innerHTML=`<div class="row"><button class="secondary" data-action="leave">✕ Выйти</button><b>Урок ${run.day} · ${done}/${list.length}</b></div><div class="bar"><i style="width:${run.at/list.length*100}%"></i></div>
+ <section class="card"><span class="tag">${s.i+1} / ${total}</span><span class="tag">${esc(P.blocks[e.block]||'Замеры')}</span><h2>${rest?'Отдых. Дальше: ':''}${esc(e.name)}</h2>
+ <p><b>Подход ${s.set}${s.bonus?' (дополнительный)':''}${s.side?' · '+esc(s.side):''} · ${amount(e)}</b></p>
+ ${e.id==='test'?measureForm():''}
+ ${rest||e.unit==='s'?'<div class="timer" id="clock"></div>':e.id==='test'?'':`<div class="timer">${e.val}<small style="font-size:20px"> повт.</small></div>`}
+ ${rest?'<button class="wide" data-action="skiprest">Пропустить отдых</button>':`${e.unit==='s'?`<div class="row"><button data-action="toggle">${run.running?'Пауза':run.left<e.val*1000?'Продолжить':'Старт таймера'}</button><button class="secondary" data-action="restart">Сброс</button></div>`:''}<button class="wide" data-action="ok">${e.id==='test'?'Сохранить замеры и дальше':'Подход выполнен ✓'}</button>`}
+ <div class="row" style="margin-top:10px"><button class="secondary" data-action="prev" ${run.at?'':'disabled'}>← Назад</button><button class="secondary" data-action="skip">Пропустить</button><button class="secondary" data-action="finish">Завершить</button></div></section>
+ <section class="card"><details><summary>Инструкции и подсказки</summary>${cardHtml(e)}</details></section>`;
  tick();
- startMotion();
 }
-
-function reset(){
- timer={left:EXERCISES[index].sec*1000,end:0,running:false};
-}
-
 function tick(){
- if(page!=='work')return;
- let ms=timer.running?Math.max(0,timer.end-Date.now()):timer.left;
- if(timer.running&&!ms){
-  timer.running=false;
-  timer.left=0;
-  if($('#toggle'))$('#toggle').textContent='Повторить';
+ if(page!=='work'||!run)return;
+ const ms=run.running?Math.max(0,run.end-Date.now()):run.left;
+ if(run.running&&!ms){
+  clock();run.running=false;run.left=0;
+  if(run.phase==='rest'){arm();persist();work();return}
+  const b=$('[data-action="toggle"]');if(b)b.textContent='Время вышло';
  }
- let s=Math.ceil(ms/1000);
- if($('#clock'))$('#clock').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+ const sec=Math.ceil(ms/1000),c=$('#clock');
+ if(c)c.textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+}
+function advance(result){
+ clock();const list=steps(run.day),s=list[run.at];
+ if(result!==undefined)run.mark[run.at]=result;
+ if(run.at>=list.length-1){finish();return}
+ run.at++;arm();
+ if(result===1&&s.e.rest&&list[run.at].block!==-1){run.phase='rest';run.left=s.e.rest*1000;run.end=Date.now()+run.left;run.running=true}
+ persist();work();scrollTo(0,0);
+}
+function finish(){
+ clock();
+ const list=steps(run.day),done=Object.values(run.mark).filter(v=>v===1).length,pct=Math.round(done/list.length*100);
+ if(!done){if(confirm('Ни один подход не отмечен. Выйти без сохранения?'))closeRun();return}
+ if(pct<70&&!confirm(`Выполнено ${pct}%. Следующий урок открывается от 70%. Всё равно завершить?`))return;
+ const passed=pct>=70,repeat=!!data.done[run.day];
+ const rep={id:new Date().toISOString(),date:today(),day:run.day,type:P.days[run.day-1].type,min:Math.max(1,Math.round(run.spent/60000)),pct,done,total:list.length,xp:passed?(repeat?10:10+Math.round(pct/10)):5};
+ data.sessions.push(rep);
+ if(passed){if(!repeat)data.done[run.day]=today();if(!data.dates.includes(today())){data.dates.push(today());data.dates.sort()}}
+ save();lastReport=rep.id;closeRun(true);go('report');
+}
+function closeRun(silent){
+ try{localStorage.removeItem(runKey())}catch{}
+ run=null;lock?.release?.().catch(()=>{});lock=null;
+ if(!silent)go('home');
+}
+function report(){
+ const r=data.sessions.find(x=>x.id===lastReport);if(!r){go('home');return}
+ const s=streakInfo(),passed=r.pct>=70,prev=data.sessions.filter(x=>x.id!==r.id&&x.type===r.type).at(-1);
+ app.innerHTML=`<h1>${passed?'Урок пройден! 🎉':'Занятие сохранено'}</h1>
+ <section class="card streak"><div class="num">🔥 ${s.n}</div><b>дней подряд</b>${weekRow(s)}</section>
+ <section class="card"><div class="stats"><div class="stat"><b>${r.min}</b>минут</div><div class="stat"><b>${r.pct}%</b>выполнено</div><div class="stat"><b>+${r.xp}</b>опыта</div></div><p style="margin-top:12px">Подходов: ${r.done} из ${r.total}.${prev?` В прошлый раз на таком занятии: ${esc(prev.min)} мин, ${esc(prev.pct)}%.`:''}</p>${passed?'':'<p>Чтобы открыть следующий урок, нужно выполнить не меньше 70%.</p>'}</section>
+ <section class="card"><h2>Как прошло?</h2><label>Усилие от 1 до 10<select id="effort"><option value="">—</option>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option ${r.effort==n?'selected':''}>${n}</option>`).join('')}</select></label><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="pain" style="width:auto">Была резкая боль, онемение или прострел</label><label>Заметка<textarea id="note" rows="3">${esc(r.note||'')}</textarea></label><div id="advice"></div><button class="wide" data-action="rate">Сохранить</button></section>`;
 }
 
-setInterval(tick,200);
-document.addEventListener('visibilitychange',tick);
-window.addEventListener('pageshow',tick);
-
-document.addEventListener('click',async e=>{
- let b=e.target.closest('button');
- if(!b)return;
-
- if(b.dataset.page){
-  page=b.dataset.page;
-  if(page==='work'&&!timer.left&&!timer.running){index=0;reset()}
-  render();
-  return;
- }
-
- switch(b.dataset.action){
-  case'start':
-   index=0;reset();page='work';render();
-   break;
-
-  case'motion':
-   motionPaused=!motionPaused;
-   b.textContent=motionPaused?'Продолжить анимацию':'Пауза анимации';
-   break;
-
-  case'toggle':
-   if(timer.running){
-    timer.left=Math.max(0,timer.end-Date.now());
-    timer.running=false;
-   }else{
-    if(!timer.left)timer.left=EXERCISES[index].sec*1000;
-    timer.end=Date.now()+timer.left;
-    timer.running=true;
-   }
-   work();
-   break;
-
-  case'restart':
-   reset();work();
-   break;
-
-  case'next':
-   if(index<EXERCISES.length-1){
-    index++;reset();work();
-   }else{
-    if(!data.dates.includes(today()))data.dates.push(today());
-    save();index=0;reset();page='home';render();
-   }
-   break;
-
-  case'register':
-  case'reset':
-   login(b.dataset.action);
-   break;
-
-  case'logout':
-   await sdk.signOut(auth);
-   break;
-
-  case'sync':
-   sync();
-   break;
-
-  case'export':{
-   let a=document.createElement('a');
-   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-   a.download='training-progress.json';
-   a.click();
-   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-   break;
-  }
+/* СОБЫТИЯ */
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.page){go(d.page);return}
+ if(d.view){viewDay=+d.view;go('day');return}
+ if(d.start){if(canStart(+d.start))startRun(+d.start);return}
+ if(d.month){const [y,m]=calMonth.split('-').map(Number);calMonth=iso(new Date(y,m-1+ +d.month,1)).slice(0,7);render();return}
+ if(d.weak){data.settings={...data.settings,weak:d.weak,at:Date.now()};save();render();return}
+ switch(d.action){
+  case'resume':{const r=savedRun();if(r){run={...r,running:false,left:r.running?Math.max(0,r.end-Date.now()):r.left};if(run.phase==='rest'&&run.left){run.running=true;run.end=Date.now()+run.left}openRun()}break}
+  case'toggle':if(!run)break;clock();if(run.running){run.left=Math.max(0,run.end-Date.now());run.running=false}else{if(!run.left)arm();run.end=Date.now()+run.left;run.running=true}persist();work();break;
+  case'restart':arm();persist();work();break;
+  case'skiprest':clock();arm();persist();work();break;
+  case'ok':{const e=steps(run.day)[run.at].e;if(e.id==='test'&&!saveMeasures()&&!confirm('Замеры не заполнены. Продолжить без них?'))break;advance(1);break}
+  case'skip':advance(0);break;
+  case'prev':if(run.at){clock();run.at--;delete run.mark[run.at];arm();persist();work()}break;
+  case'finish':finish();break;
+  case'leave':clock();if(run.running&&run.phase==='work'){run.left=Math.max(0,run.end-Date.now());run.running=false}persist();run=null;lock?.release?.().catch(()=>{});go('home');break;
+  case'measures':if(saveMeasures())stats();else alert('Заполните хотя бы одно поле.');break;
+  case'rate':{const r=data.sessions.find(x=>x.id===lastReport);if(!r)break;r.effort=+$('#effort').value||0;r.pain=$('#pain').checked;r.note=$('#note').value.trim().slice(0,1000);r.rated=Date.now();save();
+   if(r.pain){$('#advice').innerHTML='<p class="card warn">Не растягивайтесь через боль. Следующее занятие сделайте мягким или пропустите болезненные упражнения. Если боль держится больше 48 часов или есть онемение, обратитесь к врачу.</p>';b.textContent='Сохранено ✓'}else go('home');break}
+  case'register':case'reset':login(d.action);break;
+  case'logout':await sdk.signOut(auth);break;
+  case'sync':sync();break;
+  case'export':{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='training-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);break}
  }
 });
-
-document.addEventListener('change',async e=>{
- if(e.target.id!=='import'||!e.target.files[0])return;
+document.addEventListener('change',async ev=>{
+ const t=ev.target;
+ if(t.id==='weak'||t.id==='daily'){data.settings={...data.settings,[t.id]:t.id==='daily'?t.checked:t.value,at:Date.now()};save();return}
+ if(t.id!=='import'||!t.files[0])return;
  try{
-  let v=JSON.parse(await e.target.files[0].text());
-  if(!Array.isArray(v.dates)||!v.dates.every(x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x))||!/^\d{4}-\d\d-\d\d$/.test(v.start))throw Error();
-  if(confirm('Объединить записи из файла с текущим прогрессом?')){
-   data.dates=[...new Set([...data.dates,...v.dates])].sort();
-   data.start=[data.start,v.start].sort()[0];
-   save();render();
-  }
+  const v=JSON.parse(await t.files[0].text());
+  if(!Array.isArray(v.dates)||!v.dates.every(isDate)||!isDate(v.start))throw Error();
+  if(confirm('Объединить записи из файла с текущим прогрессом?')){data=merge(data,v);save();render()}
  }catch{alert('Неверный файл прогресса.')}
 });
 
-// FIREBASE
+/* FIREBASE */
+function msg(s){status=s;if($('#status'))$('#status').textContent=s}
 async function login(mode){
- let f=$('#login');
- if(!f||!f.elements.email.reportValidity())return;
- let email=f.elements.email.value.trim(),password=f.elements.password.value;
+ const f=$('#login');if(!f||!f.elements.email.reportValidity())return;
+ const email=f.elements.email.value.trim(),password=f.elements.password.value;
  if(mode!=='reset'&&password.length<6){msg('Пароль: минимум 6 символов.');return}
  try{
-  if(mode==='reset')await sdk.sendPasswordResetEmail(auth,email);
+  if(mode==='reset'){await sdk.sendPasswordResetEmail(auth,email);msg('Если такой аккаунт есть, письмо отправлено.')}
   else if(mode==='register')await sdk.createUserWithEmailAndPassword(auth,email,password);
   else await sdk.signInWithEmailAndPassword(auth,email,password);
  }catch(e){msg('Ошибка входа или отправки письма: '+e.code)}
 }
-
 let busy=false,again=false;
-
 async function sync(){
  if(!user||!db)return;
  if(busy){again=true;return}
- busy=true;
- let u=user,k=key;
+ busy=true;const u=user,k=key;
  try{
   msg('Синхронизация…');
-  let local={start:data.start,dates:[...data.dates]},ref=sdk.doc(db,'users',u.uid);
-  let merged=await sdk.runTransaction(db,async tx=>{
-   let snap=await tx.get(ref),r=snap.exists()?snap.data():{};
-   let v={dates:[...new Set([...local.dates,...(Array.isArray(r.dates)?r.dates:[])])].sort(),start:[local.start,r.start].filter(Boolean).sort()[0]};
-   tx.set(ref,v);
-   return v;
+  const local=JSON.parse(JSON.stringify(data)),ref=sdk.doc(db,'users',u.uid);
+  const merged=await sdk.runTransaction(db,async tx=>{
+   const snap=await tx.get(ref),remote=snap.exists()?snap.data():null;
+   /* при равной оценке сессии приоритет у более свежей */
+   let v=remote?merge(remote,local):normalize(local);
+   if(remote){const r=new Map(arr(remote.sessions).map(s=>[s.id,s]));v.sessions=v.sessions.map(s=>{const o=r.get(s.id);return o&&(+o.rated||0)>(+s.rated||0)?o:s})}
+   tx.set(ref,v,{merge:true});return v;
   });
   if(user&&user.uid===u.uid&&key===k){
-   data.dates=[...new Set([...data.dates,...merged.dates])].sort();
-   data.start=[data.start,merged.start].sort()[0];
-   localStorage.setItem(key,JSON.stringify(data));
-   msg('Синхронизировано');
-   if(page!=='account')render();
+   data=merge(merged,data);store(key,data);msg('Синхронизировано ✓');
+   if(!['work','report','account'].includes(page))render();
   }
- }catch(e){
-  msg('Синхронизация не удалась. Проверьте сеть и правила Firestore.');
- }finally{
-  busy=false;
-  if(again){again=false;sync()}
- }
+ }catch(e){msg('Синхронизация не удалась. Прогресс сохранён на устройстве; проверьте сеть и правила Firestore.')}
+ finally{busy=false;if(again){again=false;sync()}}
 }
-
 async function init(){
  if(!FIREBASE.apiKey)return;
  try{
-  let [a,b,c]=await Promise.all([
-   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
-   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js')
-  ]);
-  sdk={...b,...c};
-  let fb=a.initializeApp(FIREBASE);
-  auth=b.getAuth(fb);
-  db=c.getFirestore(fb);
+  const [a,b,c]=await Promise.all(['app','auth','firestore'].map(n=>import(`https://www.gstatic.com/firebasejs/11.10.0/firebase-${n}.js`)));
+  sdk={...b,...c};const fb=a.initializeApp(FIREBASE);auth=b.getAuth(fb);db=c.getFirestore(fb);
   b.onAuthStateChanged(auth,u=>{
-   user=u;
-   key=u?'training-user-'+u.uid:'training-v1';
-   data=read(key);
-   status='';
-   index=0;
-   timer={left:0,end:0,running:false};
-   page='home';
-   render();
-   if(u)sync();
+   user=u;run=null;key=u?'training-user-'+u.uid:'training-v1';data=read(key);status='';
+   if(u){
+    const guest=read('training-v1');
+    let asked;try{asked=localStorage.getItem('training-claimed')}catch{}
+    if(!asked&&(guest.dates.length||guest.sessions.length||Object.keys(guest.measures).length)){
+     if(confirm('Перенести прогресс с этого устройства в аккаунт?')){data=merge(data,guest);store(key,data);try{localStorage.setItem('training-claimed',u.uid)}catch{}}
+    }
+   }
+   go('home');if(u)sync();
   });
- }catch(e){
-  status='Firebase недоступен';
-  if(page==='account')render();
- }
+ }catch(e){status='Firebase недоступен';if(page==='account')render()}
 }
-
+setInterval(tick,200);
+document.addEventListener('visibilitychange',()=>{tick();if(!document.hidden&&page==='work')wake()});
+window.addEventListener('pagehide',persist);
+window.addEventListener('pageshow',tick);
 window.addEventListener('online',()=>{if(user)sync()});
-render();
-init();
-
-if('serviceWorker' in navigator){
- navigator.serviceWorker.register('./sw.js').catch(console.warn);
-}
+render();init();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
 </script>
 </body>
 </html>
